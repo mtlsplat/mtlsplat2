@@ -18,7 +18,7 @@ export const ThemeToggle: React.FC = () => {
     }
 
     try {
-      localStorage.setItem('mtlsplat_theme', isNight ? 'night' : 'day');
+      localStorage.setItem('mtlsplat_theme_v2', isNight ? 'night' : 'day');
     } catch {
       /* The visual mode still works when storage is unavailable. */
     }
@@ -29,7 +29,7 @@ export const ThemeToggle: React.FC = () => {
 
   useEffect(() => {
     const onStorage = (event: StorageEvent) => {
-      if (event.key === 'mtlsplat_theme') {
+      if (event.key === 'mtlsplat_theme_v2') {
         setTheme(event.newValue === 'night' ? 'night' : 'day');
       }
     };

@@ -552,7 +552,7 @@
 
     if (persist) {
       try {
-        localStorage.setItem("mtlsplat_theme", isNight ? "night" : "day");
+        localStorage.setItem("mtlsplat_theme_v2", isNight ? "night" : "day");
       } catch {
         /* The toggle still works for this visit. */
       }
@@ -565,7 +565,7 @@
   });
 
   window.addEventListener("storage", (event) => {
-    if (event.key === "mtlsplat_theme") {
+    if (event.key === "mtlsplat_theme_v2") {
       applyTheme(event.newValue === "night" ? "night" : "day", false);
     }
   });
