@@ -48,7 +48,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <div className="w-8 h-8 sm:w-9 sm:h-9 bg-black text-white flex items-center justify-center font-black text-xs sm:text-sm tracking-tighter shrink-0 border border-black select-none">
               MTL
             </div>
-            <div className="min-w-0 truncate">
+            <div className="min-w-0 truncate hidden sm:block">
               <div className="flex items-center gap-2">
                 <span className="text-base sm:text-lg font-black tracking-tight text-black uppercase">
                   MTLSPLAT
