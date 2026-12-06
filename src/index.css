@@ -21,6 +21,93 @@ body {
   color: #000000;
 }
 
+/* --------------------------------------------------------------------------
+   Night mode
+   The archive is built from a small, deliberate palette of utility colours.
+   These overrides flip the paper/ink relationship while leaving black
+   galleries and 3D canvases untouched.
+   -------------------------------------------------------------------------- */
+html[data-theme="night"] {
+  color-scheme: dark;
+  background-color: #0b0b0b;
+}
+
+html[data-theme="night"],
+html[data-theme="night"] body,
+html[data-theme="night"] #root {
+  background-color: #0b0b0b;
+  color: #f3efe8;
+}
+
+html[data-theme="night"] ::selection {
+  background: #f3efe8;
+  color: #0b0b0b;
+}
+
+/* Paper surfaces */
+html[data-theme="night"] .bg-white { background-color: #111112; }
+html[data-theme="night"] .bg-white\/95 { background-color: rgba(17, 17, 18, 0.95); }
+html[data-theme="night"] .bg-white\/85 { background-color: rgba(11, 11, 11, 0.88); }
+html[data-theme="night"] .bg-white\/40 { background-color: rgba(0, 0, 0, 0.44); }
+html[data-theme="night"] .bg-white\/20 { background-color: rgba(0, 0, 0, 0.2); }
+html[data-theme="night"] .bg-white\/5 { background-color: rgba(255, 255, 255, 0.05); }
+html[data-theme="night"] .bg-zinc-50 { background-color: #151516; }
+html[data-theme="night"] .bg-zinc-100 { background-color: #1b1b1d; }
+html[data-theme="night"] .bg-zinc-200 { background-color: #262628; }
+html[data-theme="night"] .bg-zinc-700 { background-color: #303033; }
+html[data-theme="night"] .bg-zinc-800 { background-color: #1d1d1f; }
+html[data-theme="night"] .bg-zinc-900 { background-color: #111112; }
+html[data-theme="night"] .bg-zinc-950 { background-color: #080809; }
+
+/* Ink */
+html[data-theme="night"] .text-black { color: #f3efe8; }
+html[data-theme="night"] .text-black\/70 { color: rgba(243, 239, 232, 0.72); }
+html[data-theme="night"] .text-black\/60 { color: rgba(243, 239, 232, 0.62); }
+html[data-theme="night"] .text-black\/50 { color: rgba(243, 239, 232, 0.52); }
+html[data-theme="night"] .text-black\/40 { color: rgba(243, 239, 232, 0.42); }
+html[data-theme="night"] .text-black\/30 { color: rgba(243, 239, 232, 0.32); }
+html[data-theme="night"] .text-zinc-700 { color: #d0cdc5; }
+html[data-theme="night"] .text-zinc-600 { color: #b6b3ab; }
+html[data-theme="night"] .text-zinc-500 { color: #9d9a93; }
+html[data-theme="night"] .text-zinc-400 { color: #89867f; }
+html[data-theme="night"] .text-zinc-300 { color: #b8b5ad; }
+
+html[data-theme="night"] .placeholder\:text-black\/40::placeholder {
+  color: rgba(243, 239, 232, 0.42);
+}
+
+/* Rules and focus */
+html[data-theme="night"] .border-black { border-color: rgba(243, 239, 232, 0.72); }
+html[data-theme="night"] .border-black\/30 { border-color: rgba(243, 239, 232, 0.32); }
+html[data-theme="night"] .border-black\/20 { border-color: rgba(243, 239, 232, 0.22); }
+html[data-theme="night"] .border-black\/10 { border-color: rgba(243, 239, 232, 0.12); }
+html[data-theme="night"] .border-zinc-400 { border-color: #62605b; }
+html[data-theme="night"] .divide-black\/10 > :not([hidden]) ~ :not([hidden]) {
+  border-color: rgba(243, 239, 232, 0.12);
+}
+html[data-theme="night"] .ring-black { --tw-ring-color: #f3efe8; }
+
+/* Interaction surfaces */
+html[data-theme="night"] .hover\:bg-zinc-50:hover { background-color: #1a1a1c; }
+html[data-theme="night"] .hover\:bg-zinc-100:hover { background-color: #232325; }
+html[data-theme="night"] .hover\:bg-zinc-200:hover { background-color: #2c2c2f; }
+html[data-theme="night"] .hover\:bg-black\/5:hover { background-color: rgba(255, 255, 255, 0.06); }
+html[data-theme="night"] .hover\:text-black:hover { color: #f3efe8; }
+html[data-theme="night"] .focus\:bg-zinc-50:focus { background-color: #1a1a1c; }
+
+/* The cursor field is drawn as black dots on a transparent canvas. */
+html[data-theme="night"] .mouse-gradient { filter: invert(1); }
+
+/* The fixed switch needs a light edge and shadow on dark paper. */
+html[data-theme="night"] .theme-toggle {
+  border-color: rgba(243, 239, 232, 0.72);
+  box-shadow: 3px 3px 0 rgba(243, 239, 232, 0.55);
+}
+html[data-theme="night"] .theme-toggle:hover {
+  background: #f3efe8;
+  color: #0b0b0b;
+}
+
 /* Enforce strict brutalist architecture: no round corners anywhere */
 *,
 *::before,

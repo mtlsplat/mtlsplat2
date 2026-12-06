@@ -9,6 +9,7 @@ import { DEFAULT_SPLATS } from './data/defaultSplats';
 import { soundtrack } from './services/soundtrackService';
 import { Navbar } from './components/Navbar';
 import { Edition001 } from './components/Edition001';
+import { ThemeToggle } from './components/ThemeToggle';
 import { SplatCard } from './components/SplatCard';
 import { CinemaView } from './components/CinemaView';
 import { FullscreenViewerModal } from './components/FullscreenViewerModal';
@@ -576,6 +577,9 @@ export default function App() {
           </div>
         </footer>
       </div>
+
+      {/* Global day / night switch */}
+      <ThemeToggle />
 
       {/* MODALS */}
       {/* Fullscreen Interactive 3D Viewer Modal */}

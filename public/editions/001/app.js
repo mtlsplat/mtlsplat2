@@ -524,6 +524,53 @@
   window.addEventListener("resize", updateScrollUI);
 
   /* ------------------------------------------------------------------
+     Day / night
+     ------------------------------------------------------------------ */
+  const themeToggle = $("#themeToggle");
+  const themeLabel = $(".theme-label", themeToggle);
+  const themeMeta = document.getElementById("themeColor");
+  let theme = document.documentElement.dataset.theme === "night" ? "night" : "day";
+
+  function applyTheme(nextTheme, persist) {
+    theme = nextTheme === "night" ? "night" : "day";
+    const isNight = theme === "night";
+
+    if (isNight) {
+      document.documentElement.dataset.theme = "night";
+    } else {
+      document.documentElement.removeAttribute("data-theme");
+    }
+
+    themeToggle.setAttribute("aria-pressed", String(isNight));
+    themeToggle.setAttribute(
+      "aria-label",
+      isNight ? "Switch to day mode" : "Switch to night mode"
+    );
+    themeToggle.title = isNight ? "Switch to day mode" : "Switch to night mode";
+    if (themeLabel) themeLabel.textContent = isNight ? "Day" : "Night";
+    if (themeMeta) themeMeta.setAttribute("content", isNight ? "#0d0d0c" : "#e9e6df");
+
+    if (persist) {
+      try {
+        localStorage.setItem("mtlsplat_theme", isNight ? "night" : "day");
+      } catch {
+        /* The toggle still works for this visit. */
+      }
+    }
+  }
+
+  applyTheme(theme, false);
+  themeToggle.addEventListener("click", () => {
+    applyTheme(theme === "night" ? "day" : "night", true);
+  });
+
+  window.addEventListener("storage", (event) => {
+    if (event.key === "mtlsplat_theme") {
+      applyTheme(event.newValue === "night" ? "night" : "day", false);
+    }
+  });
+
+  /* ------------------------------------------------------------------
      Newsletter
      ------------------------------------------------------------------ */
   const newsletterForm = $("#newsletterForm");

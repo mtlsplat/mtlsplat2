@@ -156,7 +156,7 @@ export const MouseGradient: React.FC = () => {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="fixed inset-0 pointer-events-none z-0 select-none overflow-hidden block"
+      className="mouse-gradient fixed inset-0 pointer-events-none z-0 select-none overflow-hidden block"
       style={{ width: '100vw', height: '100vh' }}
     />
   );

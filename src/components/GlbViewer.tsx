@@ -74,6 +74,7 @@ export const GlbViewer: React.FC = () => {
   const [autoRotate, setAutoRotate] = useState<boolean>(false);
   const [showGrid, setShowGrid] = useState<boolean>(true);
   const [showAxes, setShowAxes] = useState<boolean>(false);
+  const [isNight, setIsNight] = useState<boolean>(() => document.documentElement.dataset.theme === 'night');
 
   // Sidebar Tab ('models' | 'pbr')
   const [sidebarTab, setSidebarTab] = useState<'models' | 'pbr'>('models');
@@ -111,7 +112,8 @@ export const GlbViewer: React.FC = () => {
 
     // Scene
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0xf4f4f5); // light gray brutalist bg
+    const nightAtInit = document.documentElement.dataset.theme === 'night';
+    scene.background = new THREE.Color(nightAtInit ? 0x0b0b0b : 0xf4f4f5);
     sceneRef.current = scene;
 
     // Camera
@@ -151,7 +153,12 @@ export const GlbViewer: React.FC = () => {
     scene.add(dirLight2);
 
     // Grid Helper
-    const gridHelper = new THREE.GridHelper(10, 10, 0x000000, 0xcccccc);
+    const gridHelper = new THREE.GridHelper(
+      10,
+      10,
+      nightAtInit ? 0xe9e6df : 0x000000,
+      nightAtInit ? 0x3a3a3c : 0xcccccc
+    );
     gridHelper.position.y = -1;
     scene.add(gridHelper);
     gridHelperRef.current = gridHelper;
@@ -204,6 +211,44 @@ export const GlbViewer: React.FC = () => {
     if (axesHelperRef.current) axesHelperRef.current.visible = showAxes;
     if (controlsRef.current) controlsRef.current.autoRotate = autoRotate;
   }, [showGrid, showAxes, autoRotate]);
+
+  // Keep the 3D studio in step with the page theme.
+  useEffect(() => {
+    const scene = sceneRef.current;
+    if (!scene) return;
+
+    scene.background = new THREE.Color(isNight ? 0x0b0b0b : 0xf4f4f5);
+
+    if (gridHelperRef.current) {
+      scene.remove(gridHelperRef.current);
+      gridHelperRef.current.geometry.dispose();
+      gridHelperRef.current.material.dispose();
+
+      const gridHelper = new THREE.GridHelper(
+        10,
+        10,
+        isNight ? 0xe9e6df : 0x000000,
+        isNight ? 0x3a3a3c : 0xcccccc
+      );
+      gridHelper.position.y = -1;
+      gridHelper.visible = showGrid;
+      scene.add(gridHelper);
+      gridHelperRef.current = gridHelper;
+    }
+  }, [isNight]);
+
+  // React to day / night changes made anywhere in the app.
+  useEffect(() => {
+    const syncTheme = () => {
+      setIsNight(document.documentElement.dataset.theme === 'night');
+    };
+    const observer = new MutationObserver(syncTheme);
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-theme']
+    });
+    return () => observer.disconnect();
+  }, []);
 
   // Load model when currentModel changes
   const loadModel = useCallback((item: GlbModelItem) => {

@@ -3,6 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#ffffff" />
+    <script>
+      (() => {
+        try {
+          if (localStorage.getItem('mtlsplat_theme') === 'night') {
+            document.documentElement.dataset.theme = 'night';
+          }
+        } catch (e) {}
+      })();
+    </script>
     
     <!-- Primary Search Engine SEO Meta Tags -->
     <title>MTLSPLAT — Montréal 3D Gaussian Splats & Objets Urbains</title>
