@@ -8,6 +8,7 @@ import { SplatItem, ViewMode } from './types/splat';
 import { DEFAULT_SPLATS } from './data/defaultSplats';
 import { soundtrack } from './services/soundtrackService';
 import { Navbar } from './components/Navbar';
+import { Edition001 } from './components/Edition001';
 import { SplatCard } from './components/SplatCard';
 import { CinemaView } from './components/CinemaView';
 import { FullscreenViewerModal } from './components/FullscreenViewerModal';
@@ -325,6 +326,22 @@ export default function App() {
       <div className={`flex flex-col flex-1 w-full transition-all duration-300 relative z-10 ${
         modalSplat ? 'filter blur-md brightness-75 scale-[0.99] origin-center pointer-events-none select-none' : ''
       }`}>
+        {/* MTLSPLAT ÉDITIONS — shop announcement */}
+        <a
+          href="./editions/001/"
+          className="block border-b border-black bg-black text-white transition-colors hover:bg-zinc-900"
+          aria-label="Découvrir MTLSPLAT ÉDITIONS 001 — VACUA Lacuna 01"
+        >
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 font-mono text-[10px] uppercase tracking-[0.16em]">
+            <span className="flex items-center gap-2">
+              <span className="w-1.5 h-1.5 bg-[#e4572e]" aria-hidden="true" />
+              Nouvelle édition — VACUA / Lacuna 01
+            </span>
+            <span className="hidden sm:inline text-white/45">50 pièces numérotées</span>
+            <span className="text-[#e4572e]">Découvrir →</span>
+          </div>
+        </a>
+
         {/* Top Navbar */}
         <Navbar
           viewMode={viewMode}
@@ -404,6 +421,9 @@ export default function App() {
             </div>
           </div>
         </section>
+
+        {/* MTLSPLAT ÉDITIONS 001 — first physical object */}
+        <Edition001 />
 
         {/* Main Content Body */}
         <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 overflow-hidden">
@@ -520,7 +540,15 @@ export default function App() {
               <span className="text-black/50 hidden sm:inline">SuperSplat 6-DoF</span>
             </div>
 
-            <div className="flex items-center gap-4 uppercase font-bold text-[11px]">
+            <div className="flex flex-wrap items-center gap-4 uppercase font-bold text-[11px]">
+              <a
+                href="./editions/001/"
+                className="hover:underline transition-all flex items-center gap-1 text-black"
+                title="Découvrir MTLSPLAT ÉDITIONS 001 — VACUA Lacuna 01"
+              >
+                <span>Éditions — VACUA</span>
+                <span className="w-2 h-2 bg-[#e4572e] inline-block" aria-hidden="true" />
+              </a>
               <button
                 onClick={() => setIsSeoHelpOpen(true)}
                 className="hover:underline transition-all flex items-center gap-1 text-black"
