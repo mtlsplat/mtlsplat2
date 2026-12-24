@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#031013" />
+  <meta name="description" content="UNDERTOW — three Autogen3D fish, brought to life in a real-time soft-body physics, shader and post-processing study." />
+  <title>Undertow — Tender depths. A soft-body fish study</title>
+  <meta name="author" content="MTLSPLAT Archive" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://mtlsplat.lol/undertow/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://mtlsplat.lol/undertow/" />
+  <meta property="og:title" content="UNDERTOW — Tender depths. A soft-body fish study" />
+  <meta property="og:description" content="Three Autogen3D fish, brought to life in a real-time soft-body physics, shader and post-processing study. Poke them, orbit them, shape the water." />
+  <meta property="og:site_name" content="MTLSPLAT" />
+  <meta property="og:image" content="https://mtlsplat.lol/undertow/previews/og-undertow.webp" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="750" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="UNDERTOW — Tender depths." />
+  <meta name="twitter:description" content="Three Autogen3D fish in a live soft-body physics, shader and post-processing study." />
+  <meta name="twitter:image" content="https://mtlsplat.lol/undertow/previews/og-undertow.webp" />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./src/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "UNDERTOW — Tender depths.",
+    "url": "https://mtlsplat.lol/undertow/",
+    "description": "A real-time soft-body physics, shader and post-processing showcase of three locally generated Autogen3D fish: anglerfish, koi and neon tetra.",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "All modern WebGL 2 browsers",
+    "inLanguage": "en",
+    "isPartOf": { "@type": "WebSite", "name": "MTLSPLAT", "url": "https://mtlsplat.lol/" }
+  }
+  </script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./node_modules/three/build/three.module.js",
+      "three/addons/": "./node_modules/three/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <!-- ─────────────────────────  LOADER  ───────────────────────── -->
+  <div class="loader" id="loader" role="status" aria-live="polite">
+    <div class="loader-inner">
+      <div class="loader-top">
+        <span class="loader-mark">U<sup>01</sup></span>
+        <span class="micro">Autogen3D / Soft-body archive</span>
+      </div>
+      <div class="loader-main">
+        <p class="eyebrow">Waking the water</p>
+        <div class="loader-title" role="heading" aria-level="1">Tender<br /><em>depths.</em></div>
+        <p class="loader-sub">Three fish grown on this machine.<br />One nervous system, loading now.</p>
+      </div>
+      <div class="loader-bottom">
+        <div class="loader-status"><span id="loaderStep">Preparing the tank</span><span id="loaderPercent">0%</span></div>
+        <div class="loader-bar" aria-hidden="true"><i id="loaderBar"></i></div>
+        <ul class="loader-list" id="loaderList"></ul>
+        <div class="loader-error" id="loaderError" role="alert">
+          <p id="loaderErrorText"></p>
+          <button id="loaderRetry" type="button" class="btn-ghost">Try again</button>
+        </div>
+        <p class="loader-note">three.js r188 · PBD · custom GLSL · 100% local assets</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─────────────────────────  HERO / LIVE STUDY  ───────────────────────── -->
+  <main id="main">
+    <section class="hero" id="top" aria-label="Undertow live soft-body study">
+      <div class="stage" id="stage">
+        <canvas id="scene" tabindex="-1" aria-label="Interactive 3D scene of an anglerfish, a koi and a neon tetra, floating as soft-body simulations. Drag to orbit; click a fish to perturb it."></canvas>
+      </div>
+      <div class="paper-grain" aria-hidden="true"></div>
+
+      <header class="topbar">
+        <a class="brand" href="#top" aria-label="Undertow — live study">
+          <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true">
+            <circle cx="22" cy="22" r="20.25" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M8 23.5c4-5.8 8.4-5.8 12.2 0 3.8 5.8 8.2 5.8 12.2 0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M11 29c3.5-3.7 7.4-3.7 10.3 0 3 3.7 6.6 3.7 10.2 0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".52"/>
+            <circle cx="29.6" cy="15" r="2.1" fill="#d7f56f"/>
+          </svg>
+          <span class="brand-text">Undertow<small>Autogen3D archive · Vol. 01</small></span>
+        </a>
+        <nav class="main-nav" aria-label="Primary navigation">
+          <a href="#top" class="is-current">Live study</a>
+          <a href="#archive">Specimens</a>
+          <a href="#method">Method</a>
+        </nav>
+        <div class="topbar-right">
+          <span class="build-note"><i aria-hidden="true"></i> Simulating locally</span>
+          <button class="icon-btn help-trigger" id="helpBtn" type="button" aria-label="Open the field guide" title="Field guide (?)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.9 2.1c-.9.6-1.5 1.1-1.5 2.2"/><circle cx="12" cy="17" r=".7" fill="currentColor" stroke="none"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="hero-copy" id="heroCopy">
+        <p class="kicker"><i aria-hidden="true"></i><span id="copyKicker">Autogen3D / Soft-body archive / Vol. 01</span></p>
+        <h1 id="heroTitle"><span id="titleA">Tender</span><br /><em id="titleB">depths.</em></h1>
+        <p class="lede" id="copyLede">Three machine-grown fish, suspended in a living soft-body simulation. Pick one, poke it, and bend the physics until it forgets its original form.</p>
+        <div class="hero-facts" id="heroFacts" aria-label="Study facts"></div>
+        <div class="gesture-hint" id="gestureHint">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.8" width="10" height="18.4" rx="5"/><path d="M12 6.3v4.2"/><path d="M7.2 12.6h9.6" opacity=".5"/></svg>
+          <span>Drag to orbit · click a fish to perturb</span>
+        </div>
+      </div>
+
+      <div class="fish-callout" id="fishCallout" aria-hidden="true">
+        <i></i><span id="calloutText"></span>
+      </div>
+
+      <!-- ─────────────────────────  CONTROL DECK  ───────────────────────── -->
+      <aside class="deck" id="deck" aria-label="Simulation controls">
+        <div class="deck-head">
+          <div>
+            <p class="micro">Control deck</p>
+            <h2>Shape the <em>water.</em></h2>
+          </div>
+          <button class="icon-btn" id="deckCollapse" type="button" aria-label="Collapse controls" aria-expanded="true" aria-controls="deckBody" title="Collapse controls">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+        </div>
+        <div class="deck-body" id="deckBody">
+          <div class="look-row">
+            <span class="micro">Look</span>
+            <div class="look-chips" id="presetChips" role="group" aria-label="Curated looks"></div>
+            <button class="text-btn" id="resetParams" type="button" title="Restore the Naturalist defaults">Reset</button>
+          </div>
+          <div class="tabs" role="tablist" aria-label="Control categories">
+            <button class="tab is-active" id="tab-physics" role="tab" type="button" data-tab="physics" aria-selected="true" aria-controls="panel-physics"><span>01</span>Soft body</button>
+            <button class="tab" id="tab-post" role="tab" type="button" data-tab="post" aria-selected="false" aria-controls="panel-post" tabindex="-1"><span>02</span>Lens</button>
+            <button class="tab" id="tab-shader" role="tab" type="button" data-tab="shader" aria-selected="false" aria-controls="panel-shader" tabindex="-1"><span>03</span>Surface</button>
+          </div>
+          <div class="tab-panels">
+            <div class="tab-panel is-active" id="panel-physics" role="tabpanel" aria-labelledby="tab-physics" data-panel="physics">
+              <div class="control-grid" id="controls-physics"></div>
+              <div class="extra-actions">
+                <button class="wide-btn accent-btn" id="btnFlexTab" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l1.5 5.4 4.6-3-2.6 4.9 5.1 1.6-5.4 1.2 3.2 4.6-4.9-2.3-1.1 5.5-1.6-5.3-4.6 2.9 2.7-4.9L3.8 12l5.5-1.3L6 6.2l4.8 2.3z"/></svg>Perturb all</button>
+                <button class="wide-btn" id="btnRecover" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4 4.5v4.2h4.2"/></svg>Recover bodies</button>
+              </div>
+            </div>
+            <div class="tab-panel" id="panel-post" role="tabpanel" aria-labelledby="tab-post" data-panel="post" hidden>
+              <div class="control-grid" id="controls-post"></div>
+              <div class="toggle-list" id="toggles-post"></div>
+            </div>
+            <div class="tab-panel" id="panel-shader" role="tabpanel" aria-labelledby="tab-shader" data-panel="shader" hidden>
+              <div class="control-grid" id="controls-shader"></div>
+              <div class="toggle-list" id="toggles-shader"></div>
+            </div>
+          </div>
+        </div>
+        <div class="telemetry" aria-label="Real-time telemetry">
+          <div><span>Frame</span><strong><b id="statFps">—</b><small>fps</small></strong></div>
+          <div><span>Solver</span><strong><b id="statPbd">—</b><small>ms</small></strong></div>
+          <div><span>Cage</span><strong><b id="statNodes">—</b><small>nodes</small></strong></div>
+          <div class="telemetry-live"><i></i><span id="statState">LIVE</span></div>
+        </div>
+      </aside>
+
+      <button class="tune-fab" id="tuneFab" type="button" aria-label="Open simulation controls" aria-expanded="false" aria-controls="deck">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>
+        <span>Tune</span>
+      </button>
+
+      <div class="spec-dock" id="specDock" role="group" aria-label="Choose a specimen"></div>
+
+      <div class="toolbar" id="toolbar" role="toolbar" aria-label="Playback and view controls">
+        <button class="tool-btn" id="btnPause" type="button" aria-label="Pause simulation" title="Pause simulation (Space)">
+          <svg class="ico-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="5" width="3.4" height="14" rx="1"/><rect x="13.6" y="5" width="3.4" height="14" rx="1"/></svg>
+          <svg class="ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2l11 6.8-11 6.8z"/></svg>
+        </button>
+        <button class="tool-btn tool-primary" id="btnFlex" type="button" title="Perturb every fish (P)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l1.5 5.4 4.6-3-2.6 4.9 5.1 1.6-5.4 1.2 3.2 4.6-4.9-2.3-1.1 5.5-1.6-5.3-4.6 2.9 2.7-4.9L3.8 12l5.5-1.3L6 6.2l4.8 2.3z"/></svg>
+          <span>Perturb all</span>
+        </button>
+        <span class="tool-rule" aria-hidden="true"></span>
+        <button class="tool-btn" id="btnOrbit" type="button" aria-label="Toggle slow orbit" aria-pressed="false" title="Toggle slow orbit (O)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="9" ry="4.2" transform="rotate(-24 12 12)"/><circle cx="19" cy="7.6" r="1.8" fill="currentColor" stroke="none"/></svg>
+        </button>
+        <button class="tool-btn" id="btnHome" type="button" aria-label="Back to trio — reset camera" title="Back to trio / reset camera (R)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 11.2L12 5l7.5 6.2"/><path d="M6.7 10v8.3h10.6V10"/><path d="M10.2 18.3v-4.5h3.6v4.5"/></svg>
+        </button>
+        <button class="tool-btn" id="btnUi" type="button" aria-label="Hide interface" title="Hide interface (H)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12s3.1-5.5 8.5-5.5S20.5 12 20.5 12s-3.1 5.5-8.5 5.5S3.5 12 3.5 12z"/><circle cx="12" cy="12" r="2.2"/></svg>
+        </button>
+      </div>
+      <button class="ui-restore" id="uiRestore" type="button" aria-label="Show interface" title="Show interface (H)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12s3.1-5.5 8.5-5.5S20.5 12 20.5 12s-3.1 5.5-8.5 5.5S3.5 12 3.5 12z"/><circle cx="12" cy="12" r="2.2"/></svg>
+      </button>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </section>
+
+    <!-- ─────────────────────────  ARCHIVE  ───────────────────────── -->
+    <section class="section archive" id="archive">
+      <div class="section-inner">
+        <div class="section-head reveal">
+          <div>
+            <p class="kicker"><i></i>01 / The specimens</p>
+            <h2>Grown on your PC.<br /><em>Made to misbehave.</em></h2>
+          </div>
+          <p class="section-lede">Three prompts became three images, then three textured meshes, all inside <strong>Autogen3D</strong> on this machine. The originals are untouched — only their textures were re-encoded for the web. Here they are with a soft-body nervous system bolted on.</p>
+        </div>
+        <div class="archive-grid" id="archiveGrid"></div>
+        <div class="provenance reveal">
+          <div class="prov-stat"><span>100<small>%</small></span><p>locally generated<br />22 Dec 2026</p></div>
+          <div class="prov-copy">
+            <p class="micro">Provenance</p>
+            <p>From the Autogen3D manifest: prompts written on this PC, images rendered with Krea-2 Turbo, meshes reconstructed with TRELLIS.2 and exported as textured GLBs. Nothing here came from a model library.</p>
+          </div>
+          <div class="prov-tags"><span>Krea-2 Turbo</span><span>TRELLIS.2</span><span>GLB · 50k tris</span><span>Autogen3D</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─────────────────────────  METHOD  ───────────────────────── -->
+    <section class="section method" id="method">
+      <div class="section-inner">
+        <div class="section-head reveal">
+          <div>
+            <p class="kicker"><i></i>02 / The method</p>
+            <h2>A nervous system<br /><em>for three static meshes.</em></h2>
+          </div>
+          <p class="section-lede">No baked animation. Every tail beat, every dent and every recovery is solved in front of you, 120 times a second, while the GPU bends roughly 150,000 triangles to follow along.</p>
+        </div>
+        <div class="method-grid">
+          <article class="method-card reveal">
+            <span class="method-no">01</span>
+            <p class="micro">Generate</p>
+            <h3>Born from a sentence.</h3>
+            <p>Autogen3D turned each one-line prompt into a 1024px source image, lifted it into a 50,000-triangle mesh with colour, normal and roughness maps, and filed it in a local Blender library.</p>
+            <div class="method-meta"><span>4m 58s — 7m 09s</span><span>per fish</span></div>
+          </article>
+          <article class="method-card reveal">
+            <span class="method-no">02</span>
+            <p class="micro">Simulate</p>
+            <h3>360 nodes, one body.</h3>
+            <p>A farthest-point surface cage of 360 particles and roughly 2,050 distance springs is solved with Position-Based Dynamics: 2 sub-steps, up to 6 passes, a traveling swim target, turgor, drag and damped recoil.</p>
+            <div class="method-meta"><span>1,080 nodes total</span><span>CPU · typed arrays</span></div>
+          </article>
+          <article class="method-card reveal">
+            <span class="method-no">03</span>
+            <p class="micro">Deform &amp; finish</p>
+            <h3>Then the light does the rest.</h3>
+            <p>Every render vertex follows its four nearest cage nodes in a GPU vertex shader. Thin-film iridescence, wet clear-coat, rim translucency, caustics and bioluminescence sit on top; a half-float lens stack finishes the frame.</p>
+            <div class="method-meta"><span>PBD → texture → GLSL</span><span>three.js r188</span></div>
+          </article>
+        </div>
+        <div class="tech-strip reveal" aria-label="Technology stack">
+          <span>Three.js r188</span><span>WebGL 2</span><span>Position-Based Dynamics</span><span>GPU skinning</span><span>HDR bloom</span><span>Bokeh depth of field</span><span>GLSL</span><span>ACES filmic</span>
+        </div>
+        <div class="quote-block reveal">
+          <p class="micro">The wager</p>
+          <blockquote>“A rendered fish is a picture of a fish.<br /><em>A soft-bodied fish is a small argument for being alive.</em>”</blockquote>
+          <p class="quote-credit">— Field note 001, Undertow</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <span class="brand-text">Undertow<small>Autogen3D archive · Vol. 01</small></span>
+        </div>
+        <p>Three fish generated locally with <strong>Autogen3D</strong>. Simulation, shaders and page built with <strong>three.js r188</strong>. Part of the <a class="footer-link" href="../">MTLSPLAT.lol</a> archive.</p>
+        <a href="#top" class="back-top">Back to the surface <span aria-hidden="true">↑</span></a>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ─────────────────────────  FIELD GUIDE DIALOG  ───────────────────────── -->
+  <dialog class="help-dialog" id="helpDialog" aria-labelledby="helpTitle">
+    <form method="dialog"><button class="dialog-close" aria-label="Close field guide">×</button></form>
+    <p class="kicker"><i></i>Field guide</p>
+    <h2 id="helpTitle">Touch the <em>water.</em></h2>
+    <div class="help-cols">
+      <div>
+        <h3>Hands</h3>
+        <p><b>Drag</b> — orbit the camera. Scroll or pinch to zoom.</p>
+        <p><b>Click or tap a fish</b> — send a soft impulse through its cage and nudge it off course.</p>
+        <p><b>Empty water</b> — nothing breaks. Keep exploring.</p>
+      </div>
+      <div>
+        <h3>Keys</h3>
+        <dl class="key-list">
+          <div><dt><kbd>Space</kbd></dt><dd>Pause / resume simulation</dd></div>
+          <div><dt><kbd>P</kbd></dt><dd>Perturb every fish</dd></div>
+          <div><dt><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></dt><dd>Focus anglerfish, koi, neon tetra</dd></div>
+          <div><dt><kbd>0</kbd></dt><dd>Return to the trio</dd></div>
+          <div><dt><kbd>O</kbd></dt><dd>Toggle slow orbit</dd></div>
+          <div><dt><kbd>R</kbd></dt><dd>Back to trio / reset camera</dd></div>
+          <div><dt><kbd>H</kbd></dt><dd>Hide / show the interface</dd></div>
+        </dl>
+      </div>
+    </div>
+    <p class="help-foot">Tip: open <b>Surface</b> in the control deck and flip <b>Show soft-body cage</b>. If anything looks frozen, press <kbd>R</kbd>.</p>
+  </dialog>
+
+  <noscript><div class="noscript">Undertow needs JavaScript and WebGL 2 to bring the fish to life.</div></noscript>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
