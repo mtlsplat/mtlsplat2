@@ -48,7 +48,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <div className="w-8 h-8 sm:w-9 sm:h-9 bg-black text-white flex items-center justify-center font-black text-xs sm:text-sm tracking-tighter shrink-0 border border-black select-none">
               MTL
             </div>
-            <div className="min-w-0 truncate hidden sm:block">
+            <div className="min-w-0 truncate hidden xl:block">
               <div className="flex items-center gap-2">
                 <span className="text-base sm:text-lg font-black tracking-tight text-black uppercase">
                   MTLSPLAT
@@ -127,7 +127,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               href="./blackjack/"
               title="Jouer à SALON 21 — blackjack 3D après minuit"
               aria-label="Jouer à SALON 21 — blackjack 3D"
-              className="flex items-center gap-1.5 px-2.5 py-1.5 border border-[#c6a05c] bg-[#0b3025] text-[#f0d89f] hover:bg-[#124438] text-xs font-mono uppercase tracking-wider transition-colors shrink-0"
+              className="hidden xl:flex items-center gap-1.5 px-2.5 py-1.5 border border-[#c6a05c] bg-[#0b3025] text-[#f0d89f] hover:bg-[#124438] text-xs font-mono uppercase tracking-wider transition-colors shrink-0"
             >
               <span aria-hidden="true" className="text-[13px] leading-none">♠</span>
               <span className="hidden 2xl:inline text-[11px]">SALON 21</span>
