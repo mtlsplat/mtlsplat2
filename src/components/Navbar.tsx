@@ -122,6 +122,17 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           {/* Right: Actions */}
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            {/* SALON 21 — 3D blackjack */}
+            <a
+              href="./blackjack/"
+              title="Jouer à SALON 21 — blackjack 3D après minuit"
+              aria-label="Jouer à SALON 21 — blackjack 3D"
+              className="flex items-center gap-1.5 px-2.5 py-1.5 border border-[#c6a05c] bg-[#0b3025] text-[#f0d89f] hover:bg-[#124438] text-xs font-mono uppercase tracking-wider transition-colors shrink-0"
+            >
+              <span aria-hidden="true" className="text-[13px] leading-none">♠</span>
+              <span className="hidden 2xl:inline text-[11px]">SALON 21</span>
+            </a>
+
             {/* 3D Previews Toggle */}
             <button
               onClick={onToggle3DPreview}
@@ -198,4 +209,3 @@ export const Navbar: React.FC<NavbarProps> = ({
     </header>
   );
 };
-

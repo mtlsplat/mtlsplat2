@@ -423,6 +423,47 @@ export default function App() {
           </div>
         </section>
 
+        {/* SALON 21 — live 3D blackjack table */}
+        <a
+          href="./blackjack/"
+          className="group relative block border-b border-black bg-[#061711] text-[#f4ecdc] overflow-hidden"
+          aria-label="Jouer à SALON 21 — blackjack 3D après minuit"
+        >
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 opacity-80"
+            style={{
+              background:
+                'radial-gradient(ellipse at 80% 48%, rgba(205,161,88,0.3), transparent 44%), radial-gradient(ellipse at 10% 50%, rgba(20,98,73,0.52), transparent 50%)',
+            }}
+          />
+          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-7 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+            <div className="flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-6">
+              <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#d8b771] sm:pt-1.5 whitespace-nowrap">
+                SALON 21 · NOUVELLE TABLE
+              </span>
+              <div>
+                <h2 className="font-black uppercase text-2xl sm:text-4xl tracking-tight leading-[0.95] text-[#f7f0e2]">
+                  Blackjack en 3D. Après minuit.
+                </h2>
+                <p className="mt-2.5 text-xs sm:text-sm text-[#d6cebd] max-w-2xl leading-relaxed">
+                  Cartes en 3D, croupier doré, skyline de Montréal sous la pluie. Six jeux, vraies règles — et uniquement des crédits de jeu.
+                </p>
+              </div>
+            </div>
+            <div className="flex items-center gap-5 shrink-0">
+              <span className="hidden xl:flex flex-col gap-1.5 font-mono text-[9px] uppercase tracking-[0.14em] text-[#bcb39f] whitespace-nowrap">
+                <span>♠ Blackjack paie 3:2</span>
+                <span>♣ Le croupier reste sur tous les 17</span>
+              </span>
+              <span className="inline-flex items-center justify-center gap-3 border border-[#d8b771] bg-[#d8b771] text-[#0a1712] px-5 py-3 font-mono text-[11px] font-bold uppercase tracking-[0.16em] whitespace-nowrap transition-colors group-hover:bg-[#f0d79d]">
+                Prendre place
+                <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
+              </span>
+            </div>
+          </div>
+        </a>
+
         {/* MTLSPLAT ÉDITIONS 001 — first physical object */}
         <Edition001 />
 
@@ -549,6 +590,14 @@ export default function App() {
               >
                 <span>Éditions — VACUA</span>
                 <span className="w-2 h-2 bg-[#e4572e] inline-block" aria-hidden="true" />
+              </a>
+              <a
+                href="./blackjack/"
+                className="hover:underline transition-all flex items-center gap-1 text-black"
+                title="Jouer à SALON 21 — le blackjack 3D de MTLSPLAT"
+              >
+                <span>Salon 21 — Blackjack 3D</span>
+                <span className="w-2 h-2 bg-[#d2b06d] inline-block" aria-hidden="true" />
               </a>
               <button
                 onClick={() => setIsSeoHelpOpen(true)}

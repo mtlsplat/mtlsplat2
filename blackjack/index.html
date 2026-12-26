@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#030605" />
+    <title>SALON 21 — Blackjack After Dark | MTLSPLAT</title>
+    <meta
+      name="description"
+      content="SALON 21 is a cinematic 3D blackjack table above Montréal. Six decks, real blackjack rules, hand-painted cards and play credits only. Presented by MTLSPLAT."
+    />
+    <meta name="author" content="MTLSPLAT Archive" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://mtlsplat.lol/blackjack/" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23050e0b'/%3E%3Crect x='4' y='4' width='56' height='56' rx='7' fill='none' stroke='%23c6a05c' stroke-width='2'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-size='38' font-family='Georgia,serif' fill='%23f0d395'%3E21%3C/text%3E%3C/svg%3E"
+    />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MTLSPLAT" />
+    <meta property="og:locale" content="en_CA" />
+    <meta property="og:url" content="https://mtlsplat.lol/blackjack/" />
+    <meta property="og:title" content="SALON 21 — Blackjack After Dark" />
+    <meta
+      property="og:description"
+      content="A private blackjack table above Montréal. Six decks, velvet stakes, real rules. Take a seat at MTLSPLAT's 3D salon."
+    />
+    <meta property="og:image" content="https://mtlsplat.lol/blackjack/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="SALON 21 — a cinematic 3D blackjack table above Montréal at night." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="SALON 21 — Blackjack After Dark" />
+    <meta
+      name="twitter:description"
+      content="A private blackjack table above Montréal. Six decks, velvet stakes, real rules. Play at mtlsplat.lol/blackjack."
+    />
+    <meta name="twitter:image" content="https://mtlsplat.lol/blackjack/og.jpg" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "VideoGame",
+        "name": "SALON 21 — Blackjack After Dark",
+        "url": "https://mtlsplat.lol/blackjack/",
+        "description": "A cinematic 3D blackjack game set in a private Montreal salon, built with Three.js. Six-deck shoe, authentic rules and play credits only.",
+        "genre": ["Casino", "Card game", "Blackjack"],
+        "gamePlatform": ["Web browser", "Desktop", "Mobile"],
+        "applicationCategory": "Game",
+        "operatingSystem": "All modern browsers with WebGL 2",
+        "playMode": "SinglePlayer",
+        "inLanguage": "en",
+        "isAccessibleForFree": true,
+        "image": "https://mtlsplat.lol/blackjack/og.jpg",
+        "publisher": {
+          "@type": "Organization",
+          "name": "MTLSPLAT",
+          "url": "https://mtlsplat.lol/"
+        },
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "MTLSPLAT",
+          "url": "https://mtlsplat.lol/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="app" class="app is-loading is-lobby phase-loading" data-phase="loading">
+      <canvas
+        id="stage"
+        aria-label="The Salon 21 blackjack table: an emerald baize table with brass trim, a golden croupier and rain-streaked windows overlooking Montréal at night."
+        role="img"
+      ></canvas>
+      <div class="scene-vignette" aria-hidden="true"></div>
+      <div class="scene-grain" aria-hidden="true"></div>
+
+      <div id="webglFallback" class="webgl-fallback" hidden>
+        <div class="fallback-card">
+          <span class="fallback-mark" aria-hidden="true">21</span>
+          <p class="eyebrow">THE SALON NEEDS WEBGL</p>
+          <h2>The table couldn't be opened in this browser.</h2>
+          <p>
+            Enable hardware acceleration or try a current version of Chrome, Edge, Firefox or Safari. SALON 21
+            needs WebGL 2 to deal its 3D cards.
+          </p>
+          <div class="fallback-actions">
+            <button class="btn-deal" type="button" onclick="window.location.reload()">Try again</button>
+            <a class="btn-ghost" href="../">Back to MTLSPLAT</a>
+          </div>
+        </div>
+      </div>
+
+      <header class="topbar">
+        <a class="brand" href="../" aria-label="Back to MTLSPLAT">
+          <span class="brand-mark" aria-hidden="true">M</span>
+          <span class="brand-type">
+            <span class="brand-word">MTLSPLAT</span>
+            <span class="brand-sub">SALON 21</span>
+          </span>
+        </a>
+        <div class="topbar-center" aria-hidden="true">
+          <span class="pulse-dot"></span>
+          <span>MONTRÉAL · AFTER DARK</span>
+          <span class="topbar-rule"></span>
+          <span>TABLE 01</span>
+        </div>
+        <nav class="top-actions" aria-label="Game menu">
+          <button id="ledgerBtn" class="top-btn" type="button" aria-label="Open your ledger" title="Your ledger">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 3.5h12v17l-3-2-3 2-3-2-3 2z" />
+              <path d="M9 8h6M9 12h6M9 16h3" />
+            </svg>
+            <span>Ledger</span>
+          </button>
+          <button id="rulesBtn" class="top-btn" type="button" aria-label="Open house rules" title="House rules">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="8.5" />
+              <path d="M12 10.7v5.3M12 7.5v.2" />
+            </svg>
+            <span>Rules</span>
+          </button>
+          <button id="soundBtn" class="top-btn top-btn--sound" type="button" aria-pressed="true" aria-label="Mute sound" title="Toggle sound">
+            <svg class="sound-icon sound-icon--on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 9.2h3.2L12 5.2v13.6l-4.8-4H4z" />
+              <path d="M15.5 9c1.1 1.7 1.1 4.3 0 6M18.3 6.5c2.4 3.1 2.4 7.9 0 11" />
+            </svg>
+            <svg class="sound-icon sound-icon--off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 9.2h3.2L12 5.2v13.6l-4.8-4H4z" />
+              <path d="m16 9.5 5 5M21 9.5l-5 5" />
+            </svg>
+            <span id="soundLabel">Sound on</span>
+          </button>
+        </nav>
+      </header>
+
+      <div id="hud" class="hud" inert>
+        <aside class="bankroll-panel glass" aria-label="Your balance">
+          <div class="bankroll-head">
+            <span>Available credits</span>
+            <span class="live-dot" aria-hidden="true"></span>
+          </div>
+          <div class="bankroll-value" id="bankrollValue">
+            <span class="currency" aria-hidden="true">$</span>
+            <span id="bankrollMain">2,500</span>
+            <span class="decimals" id="bankrollCents" hidden></span>
+          </div>
+          <div class="bankroll-meta">
+            <span class="pnl is-flat" id="sessionPnl">$0</span>
+            <span class="pnl-label">ledger P/L</span>
+          </div>
+          <div class="shoe-row">
+            <span class="shoe-label">SHOE</span>
+            <span class="shoe-track" id="shoeTrack" role="progressbar" aria-label="Shoe remaining" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+              <span class="shoe-fill" id="shoeFill"></span>
+            </span>
+            <span class="shoe-pct" id="shoePct">100%</span>
+          </div>
+        </aside>
+
+        <div class="table-status" id="tableStatus">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="statusText">Place your bet</span>
+        </div>
+
+        <div id="anchors" class="anchors" aria-hidden="true"></div>
+
+        <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+        <section id="resultPanel" class="result-panel glass" data-tone="win" hidden tabindex="-1" aria-labelledby="resultTitle">
+          <div class="result-kicker" id="resultKicker">ROUND COMPLETE</div>
+          <h2 class="result-title" id="resultTitle">You win</h2>
+          <p class="result-detail" id="resultDetail"></p>
+          <div class="result-net" id="resultNet">
+            <span id="resultNetSign" aria-hidden="true">+</span>
+            <span class="amount" id="resultNetAmount">$25</span>
+            <span id="resultNetLabel">net</span>
+          </div>
+        </section>
+
+        <section id="insuranceControls" class="dock glass-dock" aria-label="Insurance decision" hidden>
+          <div class="insurance-icon" aria-hidden="true">A</div>
+          <div class="insurance-copy">
+            <span class="eyebrow">THE HOUSE SHOWS AN ACE</span>
+            <strong>Take insurance?</strong>
+            <p id="insuranceText">
+              For <span id="insuranceCost">$12.50</span>, insurance pays 2 to 1 if the dealer has blackjack.
+            </p>
+          </div>
+          <div class="insurance-actions">
+            <button id="declineInsuranceBtn" class="btn-ghost" type="button" aria-keyshortcuts="N">No thanks <kbd>N</kbd></button>
+            <button id="takeInsuranceBtn" class="btn-deal btn-deal--compact" type="button" aria-keyshortcuts="I">
+              <span id="insuranceTakeLabel">Insure · $12.50</span>
+            </button>
+          </div>
+        </section>
+
+        <section id="bettingControls" class="dock glass-dock" aria-label="Place your bet" hidden>
+          <div class="chip-rail" role="group" aria-label="Add chips to your bet">
+            <button class="chip-btn chip-btn--5" type="button" data-chip="5" aria-label="Add a $5 chip"><span>$5</span></button>
+            <button class="chip-btn chip-btn--25" type="button" data-chip="25" aria-label="Add a $25 chip"><span>$25</span></button>
+            <button class="chip-btn chip-btn--100" type="button" data-chip="100" aria-label="Add a $100 chip"><span>$100</span></button>
+            <button class="chip-btn chip-btn--500" type="button" data-chip="500" aria-label="Add a $500 chip"><span>$500</span></button>
+            <button class="chip-btn chip-btn--1000" type="button" data-chip="1000" aria-label="Add a $1,000 chip"><span>$1K</span></button>
+          </div>
+          <div class="bet-box">
+            <div class="bet-line">
+              <span>YOUR BET</span>
+              <strong id="betReadout">$0</strong>
+            </div>
+            <div class="bet-tools">
+              <button id="clearBetBtn" type="button">Clear</button>
+              <span aria-hidden="true">·</span>
+              <button id="repeatBetBtn" type="button">Repeat</button>
+            </div>
+          </div>
+          <button id="dealBtn" class="btn-deal" type="button" aria-keyshortcuts="Space" disabled>
+            <span>Deal</span>
+            <span class="btn-deal-total" id="dealBtnTotal"></span>
+            <kbd>Space</kbd>
+          </button>
+        </section>
+
+        <section id="playControls" class="dock glass-dock" aria-label="Choose your action" hidden>
+          <div class="play-hand-flag">
+            <span class="eyebrow">ACTIVE HAND</span>
+            <strong id="playHandLabel">Hand 1 of 1</strong>
+          </div>
+          <div class="play-actions">
+            <button id="hitBtn" class="action-btn action-btn--primary" type="button" aria-keyshortcuts="H" title="Take another card">
+              <span class="action-label">Hit</span>
+              <kbd>H</kbd>
+            </button>
+            <button id="standBtn" class="action-btn" type="button" aria-keyshortcuts="S" title="Keep your total and end your turn">
+              <span class="action-label">Stand</span>
+              <kbd>S</kbd>
+            </button>
+            <button id="doubleBtn" class="action-btn" type="button" aria-keyshortcuts="D" title="Double your wager, take one card and stand">
+              <span class="action-label">Double</span>
+              <kbd>D</kbd>
+            </button>
+            <button id="splitBtn" class="action-btn" type="button" aria-keyshortcuts="P" title="Split a pair into two hands">
+              <span class="action-label">Split</span>
+              <kbd>P</kbd>
+            </button>
+          </div>
+        </section>
+
+        <section id="settledControls" class="dock glass-dock" aria-label="Round complete" hidden>
+          <button id="changeBetBtn" class="btn-ghost" type="button">Change bet</button>
+          <button id="againBtn" class="btn-deal" type="button" aria-keyshortcuts="Space">
+            <span id="againBtnLabel">Deal again</span>
+            <span class="btn-deal-total" id="againBtnTotal"></span>
+            <kbd>Space</kbd>
+          </button>
+        </section>
+      </div>
+
+      <section id="lobby" class="lobby" aria-labelledby="lobbyTitle">
+        <div class="lobby-copy">
+          <p class="lobby-kicker">
+            <span>MTLSPLAT PRÉSENTE</span>
+            <span class="kicker-dot" aria-hidden="true"></span>
+            <span>N° 01</span>
+          </p>
+          <h1 id="lobbyTitle" class="lobby-title">
+            <span class="title-serif">Salon</span>
+            <span class="title-number">21</span>
+          </h1>
+          <p class="lobby-tagline">Blackjack after dark.</p>
+          <p class="lobby-desc">
+            A private table above Montréal. Six decks, velvet stakes and the city humming below. Take a seat —
+            the house is waiting.
+          </p>
+          <div class="lobby-actions">
+            <button id="enterBtn" class="btn-enter" type="button">
+              <span>Take a seat</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 12h15M13 6l6 6-6 6" />
+              </svg>
+            </button>
+            <button id="lobbyRulesBtn" class="btn-text" type="button">House rules</button>
+          </div>
+          <ul class="lobby-meta" aria-label="House rules highlights">
+            <li>Blackjack pays 3:2</li>
+            <li>Dealer stands on all 17s</li>
+            <li>Play credits only</li>
+          </ul>
+          <p class="lobby-return" id="lobbyReturn" hidden></p>
+        </div>
+        <div class="lobby-side" aria-hidden="true">
+          <span>TABLE 01 — HIGH LIMIT</span>
+          <span class="side-line"></span>
+          <span>45.5017° N · 73.5673° W</span>
+        </div>
+      </section>
+
+      <div id="loadingScreen" class="loading-screen" role="status" aria-live="polite">
+        <div class="loading-inner">
+          <span class="loading-mark" aria-hidden="true">21</span>
+          <span class="loading-label">OPENING THE SALON</span>
+          <span class="loading-bar" aria-hidden="true"><i></i></span>
+        </div>
+      </div>
+
+      <div id="modalBackdrop" class="modal-backdrop" hidden>
+        <section id="rulesModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="rulesTitle" tabindex="-1" hidden>
+          <button class="modal-close" type="button" data-close-modal aria-label="Close house rules">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+              <path d="m6 6 12 12M18 6 6 18" />
+            </svg>
+          </button>
+          <p class="eyebrow">HOUSE RULES</p>
+          <h2 id="rulesTitle">The Salon's game.</h2>
+          <p class="modal-lede">
+            Classic blackjack, played properly. Beat the dealer's hand without going over 21. Every card is dealt
+            from a six-deck shoe; every hand is settled against the same house rules.
+          </p>
+          <div class="rule-grid">
+            <article class="rule-card">
+              <span class="rule-no">01 / THE CARDS</span>
+              <h3>Know your total</h3>
+              <p>Number cards count face value. Jacks, queens and kings count 10. An ace counts 1 or 11 — whichever makes the better hand. Go over 21 and the hand busts.</p>
+            </article>
+            <article class="rule-card">
+              <span class="rule-no">02 / THE PAYOUTS</span>
+              <h3>Value your hand</h3>
+              <p><strong>Blackjack pays 3 to 2.</strong> A winning hand pays 1 to 1. A push returns your wager. Insurance pays 2 to 1 when the dealer has blackjack.</p>
+            </article>
+            <article class="rule-card">
+              <span class="rule-no">03 / THE HOUSE</span>
+              <h3>Six decks. Stand on all 17s.</h3>
+              <p>The dealer peeks for blackjack with an ace or ten showing, and hits until 17. Double on any first two cards. Split equal values up to four hands; split aces take one card. Double after split is allowed.</p>
+            </article>
+            <article class="rule-card">
+              <span class="rule-no">04 / THE TABLE</span>
+              <h3>Limits &amp; controls</h3>
+              <p>Wagers run from <strong>$5 to $5,000</strong>. Click a chip to add it, then Deal. Use the buttons or your keyboard — each action is shown on the table.</p>
+              <div class="rule-shortcuts" aria-label="Keyboard shortcuts">
+                <span><kbd class="key">H</kbd>Hit</span>
+                <span><kbd class="key">S</kbd>Stand</span>
+                <span><kbd class="key">D</kbd>Double</span>
+                <span><kbd class="key">P</kbd>Split</span>
+                <span><kbd class="key">Space</kbd>Deal</span>
+                <span><kbd class="key">?</kbd>Rules</span>
+                <span><kbd class="key">M</kbd>Sound</span>
+              </div>
+            </article>
+          </div>
+          <div class="modal-foot">
+            <span>Play credits have no cash value. SALON 21 is for entertainment only.</span>
+            <span>MTLSPLAT · MONTRÉAL</span>
+          </div>
+        </section>
+
+        <section id="ledgerModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="ledgerTitle" tabindex="-1" hidden>
+          <button class="modal-close" type="button" data-close-modal aria-label="Close ledger">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+              <path d="m6 6 12 12M18 6 6 18" />
+            </svg>
+          </button>
+          <p class="eyebrow">YOUR LEDGER</p>
+          <h2 id="ledgerTitle">The house remembers.</h2>
+          <p class="modal-lede">A quiet record of your nights at Salon 21. Credits and statistics are stored only in this browser.</p>
+          <div class="ledger-grid">
+            <div class="ledger-cell ledger-cell--wide">
+              <span class="label">Available credits</span>
+              <span class="value" id="ledgerBankroll">$2,500</span>
+              <span class="sub" id="ledgerNet">$0 all-time P/L</span>
+            </div>
+            <div class="ledger-cell">
+              <span class="label">Hands played</span>
+              <span class="value" id="ledgerHands">0</span>
+              <span class="sub" id="ledgerWagered">$0 wagered</span>
+            </div>
+            <div class="ledger-cell">
+              <span class="label">Win rate</span>
+              <span class="value" id="ledgerWinRate">—</span>
+              <span class="sub" id="ledgerRecord">0W · 0L · 0P</span>
+            </div>
+            <div class="ledger-cell">
+              <span class="label">Blackjacks</span>
+              <span class="value" id="ledgerBlackjacks">0</span>
+              <span class="sub">paid 3 to 2</span>
+            </div>
+            <div class="ledger-cell">
+              <span class="label">Biggest win</span>
+              <span class="value" id="ledgerBiggest">$0</span>
+              <span class="sub">best single round</span>
+            </div>
+            <div class="ledger-cell ledger-cell--wide">
+              <span class="label">The shoe</span>
+              <span class="value ledger-value--small" id="ledgerShoe">Six decks · 100% remaining</span>
+              <span class="sub">Dealer stands on all 17s · $5–$5,000</span>
+            </div>
+          </div>
+          <div class="ledger-foot-actions">
+            <button id="resetSessionBtn" class="btn-quiet" type="button">Reset session</button>
+            <span class="ledger-note">No real-money gambling. Play credits have no cash value.</span>
+          </div>
+        </section>
+      </div>
+
+      <div id="screenReaderStatus" class="sr-only" aria-live="assertive" aria-atomic="true"></div>
+    </div>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
