@@ -175,7 +175,11 @@ export class SalonWorld {
       rendererName = '';
     }
     this.isSoftwareRenderer = /swiftshader|llvmpipe|software/i.test(rendererName);
-    this.fastMode = new URLSearchParams(window.location.search).has('fast');
+    const query = new URLSearchParams(window.location.search);
+    // Software GL (e.g. a browser with hardware acceleration disabled) gets the
+    // lightweight renderer automatically. `?hq=1` lets QA force the full look so
+    // its screenshots still represent what a normal GPU renders.
+    this.fastMode = query.has('fast') || (this.isSoftwareRenderer && !query.has('hq'));
     const coarse = window.matchMedia?.('(pointer: coarse)').matches;
     this.pixelRatio = this.fastMode
       ? 0.6

@@ -50,6 +50,6 @@ The Vite config builds both the React homepage and the standalone blackjack page
 
 ## Test hooks
 
-`window.__salon21` exposes `getState()`, `sendAction()`, `waitForIdle()`, `runSelfTests()` and `debugSetShoe(codes)` for deterministic QA. Append `?fast=1` to the URL to run the renderer in a low-resolution, no-post-processing mode for software-GL automation. These hooks never touch the real-money gambling ecosystem because there is none: all credits are fictional.
+`window.__salon21` exposes `getState()`, `sendAction()`, `waitForIdle()`, `runSelfTests()` and `debugSetShoe(codes)` for deterministic QA. Software-GL browsers (such as a desktop with hardware acceleration disabled) automatically receive a lighter no-post-processing renderer; `?fast=1` forces it and `?hq=1` forces the full production look when testing through software GL. These hooks never touch the real-money gambling ecosystem because there is none: all credits are fictional.
 
 Reduced-motion preferences shorten 3D tweens and disable decorative CSS motion. The game also ships a WebGL failure panel with a retry button and a link back to MTLSPLAT.
