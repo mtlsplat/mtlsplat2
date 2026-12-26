@@ -1395,7 +1395,9 @@ async function playAgain() {
   await clearForNextBetting();
   if (state.bankroll < MIN_BET) {
     applyHouseCredit(1000);
-    state.bet = clamp(floorToChip(state.bankroll), MIN_BET, MAX_BET);
+    state.bet = isValidBet(state.lastBet, state.bankroll)
+      ? state.lastBet
+      : clamp(floorToChip(state.bankroll), MIN_BET, MAX_BET);
     state.phase = 'betting';
     state.busy = false;
     await world.setTableLayout([1], { animate: false });
