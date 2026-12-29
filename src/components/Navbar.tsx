@@ -20,6 +20,7 @@ interface NavbarProps {
   onSearchChange: (query: string) => void;
   onOpenAddModal: () => void;
   onOpenSecurityModal: () => void;
+  isAdmin: boolean;
   isPlayingAudio: boolean;
   onToggleAudio: () => void;
   is3DPreviewEnabled: boolean;
@@ -33,6 +34,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   onSearchChange,
   onOpenAddModal,
   onOpenSecurityModal,
+  isAdmin,
   isPlayingAudio,
   onToggleAudio,
   is3DPreviewEnabled,
@@ -187,22 +189,25 @@ export const Navbar: React.FC<NavbarProps> = ({
             {/* Security Passkey Settings */}
             <button
               onClick={onOpenSecurityModal}
-              title="Sécurité Admin : Mot de passe chiffré SHA-256"
+              title={isAdmin ? 'Administrateur connecté — gérer la session' : 'Connexion administrateur Firebase'}
               className="p-1.5 sm:px-2.5 sm:py-1.5 border border-black text-xs font-mono uppercase tracking-wider flex items-center gap-1.5 bg-white text-black hover:bg-black/5 transition-colors"
             >
               <Shield className="w-3.5 h-3.5 text-black" />
-              <span className="hidden xl:inline text-[11px]">SÉCURITÉ</span>
+              {isAdmin && <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" aria-hidden="true" />}
+              <span className="hidden xl:inline text-[11px]">{isAdmin ? 'ADMIN' : 'SÉCURITÉ'}</span>
             </button>
 
             {/* Add Splat CTA */}
-            <button
-              onClick={onOpenAddModal}
-              className="flex items-center gap-1 px-2.5 py-1.5 sm:px-3 sm:py-1.5 bg-black text-white border border-black hover:bg-zinc-800 text-xs font-mono uppercase tracking-wider transition-colors shrink-0"
-            >
-              <Plus className="w-3.5 h-3.5 stroke-[2.5]" />
-              <span className="hidden sm:inline">AJOUTER</span>
-              <span className="sm:hidden">+</span>
-            </button>
+            {isAdmin && (
+              <button
+                onClick={onOpenAddModal}
+                className="flex items-center gap-1 px-2.5 py-1.5 sm:px-3 sm:py-1.5 bg-black text-white border border-black hover:bg-zinc-800 text-xs font-mono uppercase tracking-wider transition-colors shrink-0"
+              >
+                <Plus className="w-3.5 h-3.5 stroke-[2.5]" />
+                <span className="hidden sm:inline">AJOUTER</span>
+                <span className="sm:hidden">+</span>
+              </button>
+            )}
           </div>
         </div>
       </div>

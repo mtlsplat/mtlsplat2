@@ -3,7 +3,6 @@ import { getAuth } from 'firebase/auth';
 import {
   getFirestore,
   doc,
-  getDocFromServer,
   collection,
   onSnapshot,
   setDoc,
@@ -64,18 +63,6 @@ export function handleFirestoreError(error: unknown, operationType: OperationTyp
   console.error('Firestore Error: ', JSON.stringify(errInfo));
   throw new Error(JSON.stringify(errInfo));
 }
-
-// Test initial connection to Firestore as mandated by integration guidelines
-async function testConnection() {
-  try {
-    await getDocFromServer(doc(db, 'test', 'connection'));
-  } catch (error) {
-    if (error instanceof Error && error.message.includes('the client is offline')) {
-      console.warn('Firestore offline or connecting: please check network/configuration.');
-    }
-  }
-}
-testConnection();
 
 const SPLATS_PATH = 'splats';
 

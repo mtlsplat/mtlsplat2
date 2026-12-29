@@ -128,7 +128,7 @@ export const CinemaView: React.FC<CinemaViewProps> = ({
             {onDelete && currentSplat && (
               <button
                 onClick={() => onDelete(currentSplat.id)}
-                title="Supprimer cette scène de l'archive (Code secret requis)"
+          title="Supprimer cette scène de l'archive (Accès administrateur requis)"
                 aria-label={`Supprimer ${currentSplat.title}`}
                 className="p-1.5 sm:px-2 sm:py-1.5 text-xs font-mono uppercase text-black hover:bg-red-600 hover:text-white border border-black transition-colors flex items-center gap-1 group/del shadow-[1px_1px_0px_#000000]"
               >
@@ -268,4 +268,3 @@ export const CinemaView: React.FC<CinemaViewProps> = ({
     </div>
   );
 };
-

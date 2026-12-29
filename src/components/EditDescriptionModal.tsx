@@ -5,14 +5,11 @@ import {
   Check, 
   Loader2, 
   Lock, 
-  KeyRound, 
   ShieldAlert, 
-  Eye, 
-  EyeOff,
   Cloud
 } from 'lucide-react';
 import { SplatItem } from '../types/splat';
-import { verifyAdminPasscode, getLockoutStatus } from '../constants/auth';
+import { firebaseErrorMessage } from '../utils/firebaseErrorMessage';
 
 interface EditDescriptionModalProps {
   splat: SplatItem | null;
@@ -29,8 +26,6 @@ export const EditDescriptionModal: React.FC<EditDescriptionModalProps> = ({
 }) => {
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
-  const [secretCode, setSecretCode] = useState('');
-  const [showSecretCode, setShowSecretCode] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
   const [savedSuccess, setSavedSuccess] = useState(false);
@@ -39,8 +34,6 @@ export const EditDescriptionModal: React.FC<EditDescriptionModalProps> = ({
     if (isOpen && splat) {
       setTitle(splat.title || '');
       setDescription(splat.description || '');
-      setSecretCode('');
-      setShowSecretCode(false);
       setErrorMessage('');
       setSavedSuccess(false);
     }
@@ -48,20 +41,12 @@ export const EditDescriptionModal: React.FC<EditDescriptionModalProps> = ({
 
   if (!isOpen || !splat) return null;
 
-  const lockout = getLockoutStatus();
   const titleCharCount = title.length;
   const descCharCount = description.length;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMessage('');
-
-    // Cryptographic validation with lockout protection
-    const authResult = await verifyAdminPasscode(secretCode);
-    if (!authResult.success) {
-      setErrorMessage(authResult.error || "Code secret d'autorisation invalide.");
-      return;
-    }
 
     const trimmedTitle = title.trim();
     if (!trimmedTitle) {
@@ -93,7 +78,7 @@ export const EditDescriptionModal: React.FC<EditDescriptionModalProps> = ({
       }, 500);
     } catch (err: any) {
       console.error(err);
-      setErrorMessage(err?.message || 'Erreur lors de la mise à jour et de la synchronisation cloud.');
+      setErrorMessage(firebaseErrorMessage(err, 'Erreur lors de la mise à jour et de la synchronisation cloud.'));
       setIsSubmitting(false);
     }
   };
@@ -175,7 +160,7 @@ export const EditDescriptionModal: React.FC<EditDescriptionModalProps> = ({
         <div className="mb-4 p-2.5 border border-black bg-zinc-50 flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
           <div className="flex items-center gap-2">
             <Lock className="w-3.5 h-3.5 text-black shrink-0" />
-            <span className="font-bold uppercase tracking-wider text-[11px]">Accès Restreint</span>
+            <span className="font-bold uppercase tracking-wider text-[11px]">Accès administrateur</span>
           </div>
           <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase text-emerald-800 bg-emerald-50 border border-emerald-300 px-2 py-0.5">
             <Cloud className="w-3 h-3 text-emerald-600 stroke-[2.5]" />
@@ -255,61 +240,6 @@ export const EditDescriptionModal: React.FC<EditDescriptionModalProps> = ({
             </p>
           </div>
 
-          {/* Secret Code Input Section */}
-          <div className="p-3.5 border border-black bg-zinc-50 transition-colors shadow-[2px_2px_0px_#000000]">
-            <div className="flex items-center justify-between mb-1.5">
-              <label 
-                htmlFor="edit-secret-code-input"
-                className="text-[11px] font-mono uppercase text-black font-black flex items-center gap-1.5 cursor-pointer"
-              >
-                <KeyRound className="w-3.5 h-3.5 text-black" />
-                <span>Code Secret d'Autorisation (Chiffré) <span className="text-rose-600">*</span></span>
-              </label>
-
-              {lockout.isLocked ? (
-                <span className="text-[10px] font-mono font-bold bg-rose-600 text-white px-2 py-0.5 uppercase tracking-wider flex items-center gap-1">
-                  <ShieldAlert className="w-3 h-3" />
-                  VERROUILLÉ ({lockout.remainingSeconds}s)
-                </span>
-              ) : (
-                <span className="text-[10px] font-mono text-black/70 uppercase">
-                  Protégé par hashage
-                </span>
-              )}
-            </div>
-
-            <div className="relative">
-              <input
-                id="edit-secret-code-input"
-                type={showSecretCode ? 'text' : 'password'}
-                required
-                maxLength={20}
-                placeholder="Entrez le code secret..."
-                value={secretCode}
-                onChange={(e) => {
-                  setSecretCode(e.target.value);
-                  if (errorMessage) setErrorMessage('');
-                }}
-                className="w-full bg-white border border-black px-3 py-2 pr-10 text-xs font-mono text-black placeholder:text-black/40 focus:outline-none focus:bg-zinc-50"
-              />
-              <button
-                type="button"
-                onClick={() => setShowSecretCode(!showSecretCode)}
-                className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-black/60 hover:text-black transition-colors"
-                title={showSecretCode ? 'Masquer le code' : 'Afficher le code'}
-              >
-                {showSecretCode ? (
-                  <EyeOff className="w-4 h-4" />
-                ) : (
-                  <Eye className="w-4 h-4" />
-                )}
-              </button>
-            </div>
-            <p className="text-[10px] font-mono text-black/60 mt-1.5">
-              Chiffrement SHA-256 avec protection contre les attaques par force brute (max 5 tentatives).
-            </p>
-          </div>
-
           {errorMessage && (
             <div className="p-3 border border-red-600 bg-red-50 text-red-700 text-xs font-mono flex items-start gap-2">
               <ShieldAlert className="w-4 h-4 shrink-0 mt-0.5" />
@@ -329,7 +259,7 @@ export const EditDescriptionModal: React.FC<EditDescriptionModalProps> = ({
             </button>
             <button
               type="submit"
-              disabled={isSubmitting || titleCharCount === 0 || descCharCount === 0 || titleCharCount > 100 || descCharCount > 1000 || !secretCode.trim() || lockout.isLocked}
+              disabled={isSubmitting || titleCharCount === 0 || descCharCount === 0 || titleCharCount > 100 || descCharCount > 1000}
               className="px-4 py-2 border border-black bg-black text-white hover:bg-zinc-800 disabled:opacity-40 disabled:cursor-not-allowed text-xs font-mono uppercase tracking-wider transition-colors shadow-[2px_2px_0px_#000000] flex items-center gap-1.5"
             >
               {isSubmitting ? (

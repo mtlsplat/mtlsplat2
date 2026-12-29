@@ -1,9 +1,17 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Global Safety Net: Default-deny catch-all
+    // Global safety net: deny everything not explicitly allowed below.
     match /{document=**} {
       allow read, write: if false;
+    }
+
+    // The single Firebase Authentication administrator account. This UID is
+    // filled in after the admin account is created; the account's password is
+    // never stored in this repository.
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.uid == '__ADMIN_UID__';
     }
 
     function isValidId(id) {
@@ -38,16 +46,19 @@ service cloud.firestore {
       // Public gallery: All visitors can read and list splats
       allow get, list: if true;
 
-      // Anyone can add or seed a valid splat to the archive
-      allow create: if isValidId(splatId) &&
+      // Only the authenticated administrator can add a valid splat.
+      allow create: if isAdmin() &&
+        isValidId(splatId) &&
         incoming().id == splatId &&
         isValidSplat(incoming());
 
-      // Allow deleting splats
-      allow delete: if isValidId(splatId);
+      // Only the authenticated administrator can delete a splat.
+      allow delete: if isAdmin() &&
+        isValidId(splatId);
 
       // Updates must preserve immutable id and pass schema validation
-      allow update: if isValidId(splatId) &&
+      allow update: if isAdmin() &&
+        isValidId(splatId) &&
         isValidSplat(incoming()) &&
         incoming().id == existing().id;
     }

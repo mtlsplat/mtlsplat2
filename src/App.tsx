@@ -20,6 +20,7 @@ import { SecuritySettingsModal } from './components/SecuritySettingsModal';
 import { SeoHelpModal } from './components/SeoHelpModal';
 import { GlbViewer } from './components/GlbViewer';
 import { MouseGradient } from './components/MouseGradient';
+import { useAdminAuth } from './hooks/useAdminAuth';
 import { 
   Eye, 
   EyeOff, 
@@ -82,6 +83,7 @@ const sortSplatsRecentFirst = (items: SplatItem[]): SplatItem[] => {
 };
 
 export default function App() {
+  const { user: adminUser, isAdmin, loading: authLoading } = useAdminAuth();
   const [deletedIds, setDeletedIds] = useState<Set<string>>(() => getInitialDeletedIds());
   const deletedIdsRef = useRef<Set<string>>(deletedIds);
   deletedIdsRef.current = deletedIds;
@@ -157,6 +159,15 @@ export default function App() {
   const handleToggleAudio = () => {
     soundtrack.toggle();
   };
+
+  // Close any admin-only modal if the administrator signs out or the session ends.
+  useEffect(() => {
+    if (!isAdmin) {
+      setIsAddOpen(false);
+      setSplatToDelete(null);
+      setSplatToEdit(null);
+    }
+  }, [isAdmin]);
 
   // Auto-start ambient soundtrack on page open and synchronize state
   useEffect(() => {
@@ -234,19 +245,30 @@ export default function App() {
   }, [splats]);
 
   const handleAddSplat = async (newSplat: SplatItem) => {
+    if (!isAdmin) {
+      throw new Error("Accès administrateur requis. Connectez-vous via le bouton Sécurité.");
+    }
     try {
       await saveSplatToFirestore(newSplat);
-      setSplats((prev) => sortSplatsRecentFirst([newSplat, ...prev.filter((s) => s.id !== newSplat.id)]));
-      setCinemaId(newSplat.id);
     } catch (err) {
       console.error('Failed to sync to Firestore:', err);
-      setSplats((prev) => sortSplatsRecentFirst([newSplat, ...prev.filter((s) => s.id !== newSplat.id)]));
-      setCinemaId(newSplat.id);
       throw err;
     }
+    setSplats((prev) => sortSplatsRecentFirst([newSplat, ...prev.filter((s) => s.id !== newSplat.id)]));
+    setCinemaId(newSplat.id);
   };
 
   const handleDeleteSplat = async (id: string) => {
+    if (!isAdmin) {
+      throw new Error("Accès administrateur requis.");
+    }
+    try {
+      await deleteSplatFromFirestore(id);
+    } catch (err) {
+      console.error('Failed to delete from Firestore:', err);
+      throw err;
+    }
+
     setDeletedIds((prev) => {
       const next = new Set(prev).add(id);
       try {
@@ -266,15 +288,10 @@ export default function App() {
       });
       return remaining;
     });
-
-    try {
-      await deleteSplatFromFirestore(id);
-    } catch (err) {
-      console.warn('Failed to delete from Firestore:', err);
-    }
   };
 
   const handleRequestDelete = (id: string) => {
+    if (!isAdmin) return;
     const target = splats.find((s) => s.id === id);
     if (target) {
       setSplatToDelete(target);
@@ -282,12 +299,25 @@ export default function App() {
   };
 
   const handleConfirmDelete = async (id: string) => {
+    if (!isAdmin) return;
     await handleDeleteSplat(id);
     setSplatToDelete(null);
   };
 
   const handleUpdateSplat = async (splat: SplatItem, newTitle: string, newDescription: string) => {
-    // 1. Immediate optimistic UI update
+    if (!isAdmin) {
+      throw new Error("Accès administrateur requis.");
+    }
+
+    // 1. Persist to Firestore first; the UI only changes once the server accepts it.
+    try {
+      await updateSplatInFirestore(splat, newTitle, newDescription);
+    } catch (err) {
+      console.error('Failed to sync updated splat to Firestore:', err);
+      throw err;
+    }
+
+    // 2. Reflect the persisted update in the interface.
     setSplats((prev) =>
       sortSplatsRecentFirst(
         prev.map((s) => (s.id === splat.id ? { ...s, title: newTitle, description: newDescription } : s))
@@ -296,14 +326,6 @@ export default function App() {
 
     if (modalSplat && modalSplat.id === splat.id) {
       setModalSplat((prev) => (prev ? { ...prev, title: newTitle, description: newDescription } : null));
-    }
-
-    // 2. Cloud sync: persist updated title and description to Firestore
-    try {
-      await updateSplatInFirestore(splat, newTitle, newDescription);
-    } catch (err) {
-      console.error('Failed to sync updated splat to Firestore:', err);
-      throw err;
     }
   };
 
@@ -317,6 +339,10 @@ export default function App() {
       );
     })
   );
+
+  const openAddModal = () => {
+    if (isAdmin) setIsAddOpen(true);
+  };
 
   return (
     <div className="min-h-screen bg-white text-black flex flex-col selection:bg-black selection:text-white w-full max-w-full overflow-x-hidden relative font-sans">
@@ -349,8 +375,9 @@ export default function App() {
           onViewModeChange={setViewMode}
           searchQuery={searchQuery}
           onSearchChange={setSearchQuery}
-          onOpenAddModal={() => setIsAddOpen(true)}
+          onOpenAddModal={openAddModal}
           onOpenSecurityModal={() => setIsSecurityOpen(true)}
+          isAdmin={isAdmin}
           isPlayingAudio={isPlayingAudio}
           onToggleAudio={handleToggleAudio}
           is3DPreviewEnabled={is3DPreviewEnabled}
@@ -583,8 +610,8 @@ export default function App() {
                       isModalOpen={!!modalSplat}
                       globalPreviewEnabled={is3DPreviewEnabled}
                       onExplore={(s) => setModalSplat(s)}
-                      onEdit={(s) => setSplatToEdit(s)}
-                      onDelete={handleRequestDelete}
+                      onEdit={isAdmin ? (s) => setSplatToEdit(s) : undefined}
+                      onDelete={isAdmin ? handleRequestDelete : undefined}
                     />
                   ))}
                 </div>
@@ -599,8 +626,8 @@ export default function App() {
               selectedId={cinemaId}
               onSelectSplat={setCinemaId}
               onOpenExplore={(s) => setModalSplat(s)}
-              onEdit={(s) => setSplatToEdit(s)}
-              onDelete={handleRequestDelete}
+              onEdit={isAdmin ? (s) => setSplatToEdit(s) : undefined}
+              onDelete={isAdmin ? handleRequestDelete : undefined}
               isModalOpen={!!modalSplat}
               is3DPreviewEnabled={is3DPreviewEnabled}
             />
@@ -656,12 +683,14 @@ export default function App() {
                 <span>Google SEO</span>
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse inline-block" />
               </button>
-              <button
-                onClick={() => setIsAddOpen(true)}
-                className="hover:underline transition-all"
-              >
-                Ajouter Splat
-              </button>
+              {isAdmin && (
+                <button
+                  onClick={openAddModal}
+                  className="hover:underline transition-all"
+                >
+                  Ajouter Splat
+                </button>
+              )}
               <a
                 href="https://superspl.at"
                 target="_blank"
@@ -689,14 +718,14 @@ export default function App() {
 
       {/* Add Splat Modal */}
       <AddSplatModal
-        isOpen={isAddOpen}
+        isOpen={isAdmin && isAddOpen}
         onClose={() => setIsAddOpen(false)}
         onAdd={handleAddSplat}
       />
 
       {/* Delete Splat Authorization Modal */}
       <DeleteSplatModal
-        isOpen={!!splatToDelete}
+        isOpen={isAdmin && !!splatToDelete}
         splat={splatToDelete}
         onClose={() => setSplatToDelete(null)}
         onConfirmDelete={handleConfirmDelete}
@@ -704,7 +733,7 @@ export default function App() {
 
       {/* Edit Title & Description Modal */}
       <EditDescriptionModal
-        isOpen={!!splatToEdit}
+        isOpen={isAdmin && !!splatToEdit}
         splat={splatToEdit}
         onClose={() => setSplatToEdit(null)}
         onSave={handleUpdateSplat}
@@ -714,6 +743,9 @@ export default function App() {
       <SecuritySettingsModal
         isOpen={isSecurityOpen}
         onClose={() => setIsSecurityOpen(false)}
+        user={adminUser}
+        isAdmin={isAdmin}
+        authLoading={authLoading}
       />
 
       {/* Google SEO Indexing Guide Modal */}

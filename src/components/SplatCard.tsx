@@ -289,7 +289,7 @@ export const SplatCard: React.FC<SplatCardProps> = ({
             {onDelete && (
               <button
                 onClick={() => onDelete(splat.id)}
-                title="Supprimer la scène de l'archive (Code secret requis)"
+          title="Supprimer la scène de l'archive (Accès administrateur requis)"
                 aria-label={`Supprimer la scène ${splat.title}`}
                 className="p-2 border border-black bg-white hover:bg-red-600 hover:text-white text-black transition-colors shadow-[2px_2px_0px_#000000] flex items-center justify-center group/del"
               >
@@ -302,4 +302,3 @@ export const SplatCard: React.FC<SplatCardProps> = ({
     </article>
   );
 };
-
