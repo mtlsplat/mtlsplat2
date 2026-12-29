@@ -8,7 +8,6 @@ import { SplatItem, ViewMode } from './types/splat';
 import { DEFAULT_SPLATS } from './data/defaultSplats';
 import { soundtrack } from './services/soundtrackService';
 import { Navbar } from './components/Navbar';
-import { Edition001 } from './components/Edition001';
 import { ThemeToggle } from './components/ThemeToggle';
 import { SplatCard } from './components/SplatCard';
 import { CinemaView } from './components/CinemaView';
@@ -531,9 +530,6 @@ export default function App() {
             </div>
           </div>
         </a>
-
-        {/* MTLSPLAT ÉDITIONS 001 — first physical object */}
-        <Edition001 />
 
         {/* Main Content Body */}
         <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 overflow-hidden">
