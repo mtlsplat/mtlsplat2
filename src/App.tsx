@@ -450,8 +450,6 @@ export default function App() {
           </div>
         </section>
 
-        <GameBanners />
-
         {/* Main Content Body */}
         <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 overflow-hidden">
           {/* VIEW MODE 1: GRID VIEW */}
@@ -555,6 +553,8 @@ export default function App() {
             <GlbViewer />
           )}
         </main>
+
+        <GameBanners />
 
         {/* Minimalist Brutalist Footer */}
         <footer className="border-t border-black bg-white mt-16 py-8 w-full overflow-hidden text-black font-mono">
