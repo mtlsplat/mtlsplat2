@@ -464,6 +464,47 @@ export default function App() {
           </div>
         </a>
 
+        {/* EMMERLAÜS — the candlelit 3D dungeon card table */}
+        <a
+          href="./emmerlaus/"
+          className="group relative block border-b border-black bg-[#07130f] text-[#f4ecdc] overflow-hidden"
+          aria-label="Jouer à Emmerlaüs — le duel des mages en 3D"
+        >
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 opacity-90"
+            style={{
+              background:
+                'radial-gradient(ellipse at 78% 42%, rgba(255,139,72,0.27), transparent 43%), radial-gradient(ellipse at 18% 56%, rgba(31,141,111,0.5), transparent 52%)',
+            }}
+          />
+          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-7 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+            <div className="flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-6">
+              <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#e5bf76] sm:pt-1.5 whitespace-nowrap">
+                EMMERLAÜS · TABLE DE DONJON
+              </span>
+              <div>
+                <h2 className="font-black uppercase text-2xl sm:text-4xl tracking-tight leading-[0.95] text-[#fbf1dc]">
+                  Le duel des mages en 3D.
+                </h2>
+                <p className="mt-2.5 text-xs sm:text-sm text-[#d6cebd] max-w-2xl leading-relaxed">
+                  Cartes peintes, mages vivants et lumière de bougie. Le jeu de cartes québécois s'éveille dans un donjon 3D — affrontez la table ou invitez un rival.
+                </p>
+              </div>
+            </div>
+            <div className="flex items-center gap-5 shrink-0">
+              <span className="hidden xl:flex flex-col gap-1.5 font-mono text-[9px] uppercase tracking-[0.14em] text-[#c9c0ab] whitespace-nowrap">
+                <span>✦ 300 cartes · 5 decks</span>
+                <span>✦ Three.js · salons en ligne</span>
+              </span>
+              <span className="inline-flex items-center justify-center gap-3 border border-[#e5bf76] bg-[#e5bf76] text-[#0a1712] px-5 py-3 font-mono text-[11px] font-bold uppercase tracking-[0.16em] whitespace-nowrap transition-colors group-hover:bg-[#ffe3a4]">
+                Entrer dans le donjon
+                <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
+              </span>
+            </div>
+          </div>
+        </a>
+
         {/* MTLSPLAT ÉDITIONS 001 — first physical object */}
         <Edition001 />
 
@@ -598,6 +639,14 @@ export default function App() {
               >
                 <span>Salon 21 — Blackjack 3D</span>
                 <span className="w-2 h-2 bg-[#d2b06d] inline-block" aria-hidden="true" />
+              </a>
+              <a
+                href="./emmerlaus/"
+                className="hover:underline transition-all flex items-center gap-1 text-black"
+                title="Jouer à Emmerlaüs — le duel des mages en 3D"
+              >
+                <span>Emmerlaüs — Duel des mages 3D</span>
+                <span className="w-2 h-2 bg-[#2d8b70] inline-block" aria-hidden="true" />
               </a>
               <button
                 onClick={() => setIsSeoHelpOpen(true)}
