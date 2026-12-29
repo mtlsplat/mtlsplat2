@@ -14,9 +14,9 @@
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2307120f'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23d8b36a' stroke-width='2'/%3E%3Cpath d='M32 15l5.3 11.2L49 32l-11.7 5.8L32 49l-5.3-11.2L15 32l11.7-5.8z' fill='%23f1d28e'/%3E%3C/svg%3E"
     />
-    <script type="module" crossorigin src="./assets/three-Bwqpbnum.js"></script>
+    <script type="module" crossorigin src="./assets/three-DTUvqlcT.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/eventLog-iHLBcjuT.js">
-    <link rel="stylesheet" crossorigin href="./assets/three-hgcskzK5.css">
+    <link rel="stylesheet" crossorigin href="./assets/three-D4vhbJON.css">
   </head>
   <body>
     <div id="app" class="arcane-app is-loading" data-phase="loading">
@@ -73,6 +73,34 @@
         </nav>
       </header>
 
+      <section id="modeGate" class="mode-gate" hidden role="dialog" aria-modal="true" aria-labelledby="modeTitle">
+        <div class="mode-card">
+          <p class="panel-eyebrow">EMMERLAÜS · DUNGEON TABLE</p>
+          <h2 id="modeTitle">Take a seat, mage.</h2>
+          <p class="mode-lede">The candles are lit and the deck is restless. How will you find your rival?</p>
+          <div class="mode-choices">
+            <button id="quickDuelBtn" class="mode-choice mode-choice--quick" type="button">
+              <span class="mode-choice-sigil" aria-hidden="true">✦</span>
+              <span class="mode-choice-copy">
+                <strong>Quick Duel</strong>
+                <span>Meet the next wandering mage. The duel begins the moment they sit.</span>
+              </span>
+              <span class="mode-choice-arrow" aria-hidden="true">→</span>
+            </button>
+            <button id="privateDuelBtn" class="mode-choice" type="button">
+              <span class="mode-choice-sigil" aria-hidden="true">✉</span>
+              <span class="mode-choice-copy">
+                <strong>Private Table</strong>
+                <span>Open a room and invite a friend with a link.</span>
+              </span>
+              <span class="mode-choice-arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+          <p id="modeStatus" class="mode-status" role="status" aria-live="polite"></p>
+          <p class="mode-footnote">Original Emmerlaüs rules · four expansions · one shared deck</p>
+        </div>
+      </section>
+
       <section id="lobby" class="lobby-screen" aria-label="Game lobby">
         <div class="lobby-main">
           <div class="lobby-heading">
@@ -95,7 +123,7 @@
               <span class="field-label">YOUR MAGE</span>
               <input id="nameInput" type="text" maxlength="24" autocomplete="off" spellcheck="false" aria-label="Your display name" />
             </label>
-            <p class="identity-note">Bring a friend with the Invite link. Empty seats can be filled by dungeon familiars.</p>
+            <p class="identity-note">Quick Duel seats you with the next wandering mage. Or open a Private Table and bring a friend.</p>
           </div>
 
           <div id="lobbySeats" class="lobby-seats" aria-label="Players at the table"></div>
