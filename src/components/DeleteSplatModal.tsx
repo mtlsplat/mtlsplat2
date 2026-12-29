@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { X, Trash2, Lock, KeyRound, Check, Eye, EyeOff, ShieldAlert, AlertTriangle } from 'lucide-react';
 import { SplatItem } from '../types/splat';
-import { REQUIRED_SECRET_CODE, verifyAdminPasscode, getLockoutStatus } from '../constants/auth';
+import { verifyAdminPasscode, getLockoutStatus } from '../constants/auth';
 
 interface DeleteSplatModalProps {
   isOpen: boolean;

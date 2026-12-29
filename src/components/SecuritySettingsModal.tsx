@@ -112,7 +112,7 @@ export const SecuritySettingsModal: React.FC<SecuritySettingsModalProps> = ({ is
               <input
                 type={showCodes ? 'text' : 'password'}
                 required
-                placeholder="Par défaut: 9210"
+                placeholder="Entrez votre mot de passe administrateur"
                 value={currentCode}
                 onChange={(e) => setCurrentCode(e.target.value)}
                 className="w-full p-2 border border-black bg-white text-xs font-mono focus:outline-none focus:bg-zinc-50"

@@ -12,7 +12,7 @@ import {
   Cloud
 } from 'lucide-react';
 import { SplatItem } from '../types/splat';
-import { REQUIRED_SECRET_CODE, verifyAdminPasscode, getLockoutStatus } from '../constants/auth';
+import { verifyAdminPasscode, getLockoutStatus } from '../constants/auth';
 
 interface EditDescriptionModalProps {
   splat: SplatItem | null;

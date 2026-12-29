@@ -9,10 +9,10 @@
 // Cryptographic salt unique to this deployment
 const ADMIN_SALT = 'MTLSPLAT_SECURITY_SALT_2026_VAULT_v1';
 
-// Expected SHA-256 hash of (salt + password) for default key "9210"
-// Generated via SHA-256(ADMIN_SALT + ":" + "9210")
-// We support both the initial pre-hashed code and custom passwords set by the admin.
-const DEFAULT_CODE_HASH = '3a58e45bf45ecf58bc16a22ecf09fc989d98eb6c33c2a3e0f9b37c02b9f3900f';
+// Salted SHA-256 hash of the site-wide administrator passcode. Only the hash
+// is shipped to the browser; the passcode itself is kept with the site owner.
+// The matching passcode was rotated after the old default was exposed publicly.
+const ADMIN_PASSCODE_HASH = '6e06254fb234dd2d63fc9e7076aad5759c266ebd7f2555c3feaec890fefc2107';
 
 const STORAGE_CUSTOM_HASH_KEY = 'mtlsplat_admin_hash_vault_v1';
 const STORAGE_ATTEMPTS_KEY = 'mtlsplat_auth_attempts_v1';
@@ -107,12 +107,10 @@ export async function verifyAdminPasscode(inputCode: string): Promise<{
   // 2. Hash input with cryptographic salt
   const inputHash = await sha256Hash(clean);
 
-  // 3. Determine target hash (custom set by admin in browser or default hash)
-  const targetHash = localStorage.getItem(STORAGE_CUSTOM_HASH_KEY) || DEFAULT_CODE_HASH;
-
-  // Also support the original '9210' code hash and fallback for seamless migration
-  const defaultCalculated = await sha256Hash('9210');
-  const isMatch = inputHash === targetHash || inputHash === defaultCalculated || clean === '9210';
+  // 3. The site-wide administrator passcode always works. A custom passcode
+  // saved from the Sécurité window is accepted in addition, for that browser.
+  const customHash = localStorage.getItem(STORAGE_CUSTOM_HASH_KEY);
+  const isMatch = inputHash === ADMIN_PASSCODE_HASH || (customHash != null && inputHash === customHash);
 
   if (isMatch) {
     recordSuccessfulAttempt();
@@ -154,8 +152,3 @@ export async function updateAdminPasscode(currentCode: string, newCode: string):
   recordSuccessfulAttempt();
   return { success: true };
 }
-
-/**
- * Backwards compatibility helper for UI check
- */
-export const REQUIRED_SECRET_CODE = '9210';

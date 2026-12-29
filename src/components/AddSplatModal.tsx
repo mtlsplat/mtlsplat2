@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { X, Plus, AlertCircle, Lock, KeyRound, Check, Eye, EyeOff, ShieldAlert } from 'lucide-react';
 import { SplatItem } from '../types/splat';
 import { extractSupersplatId } from '../data/defaultSplats';
-import { REQUIRED_SECRET_CODE, verifyAdminPasscode, getLockoutStatus } from '../constants/auth';
+import { verifyAdminPasscode, getLockoutStatus } from '../constants/auth';
 
 interface AddSplatModalProps {
   isOpen: boolean;
@@ -273,4 +273,3 @@ export const AddSplatModal: React.FC<AddSplatModalProps> = ({ isOpen, onClose, o
     </div>
   );
 };
-
