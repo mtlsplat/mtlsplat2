@@ -11,7 +11,7 @@ service cloud.firestore {
     // never stored in this repository.
     function isAdmin() {
       return request.auth != null
-        && request.auth.uid == '__ADMIN_UID__';
+        && request.auth.uid == '5NKeCYIPZCU8aiPtqnidhVxQCRm2';
     }
 
     function isValidId(id) {

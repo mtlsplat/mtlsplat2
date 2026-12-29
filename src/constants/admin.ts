@@ -5,8 +5,8 @@
  * security boundary is enforced by the Firestore rules deployed on the server,
  * which compare request.auth.uid against the same UID.
  */
-export const ADMIN_UID = '__ADMIN_UID__';
+export const ADMIN_UID = '5NKeCYIPZCU8aiPtqnidhVxQCRm2';
 
 export function isAdminUser(user: { uid?: string | null } | null | undefined): boolean {
-  return ADMIN_UID !== '__ADMIN_UID__' && user?.uid === ADMIN_UID;
+  return user?.uid === ADMIN_UID;
 }
