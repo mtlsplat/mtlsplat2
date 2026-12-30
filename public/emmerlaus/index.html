@@ -15,9 +15,9 @@
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2307120f'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23d8b36a' stroke-width='2'/%3E%3Cpath d='M32 15l5.3 11.2L49 32l-11.7 5.8L32 49l-5.3-11.2L15 32l11.7-5.8z' fill='%23f1d28e'/%3E%3C/svg%3E"
     />
-    <script type="module" crossorigin src="./assets/three-B1udmSmI.js"></script>
+    <script type="module" crossorigin src="./assets/three-CN0QbVLe.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/eventLog-Bea3lYF1.js">
-    <link rel="stylesheet" crossorigin href="./assets/three-s-yo-8E1.css">
+    <link rel="stylesheet" crossorigin href="./assets/three-CdMAMIQN.css">
   </head>
   <body>
     <!-- Illuminated-grimoire ornament sprite. Decorative only; every glyph is
@@ -414,18 +414,18 @@
             <div class="mode-choices">
               <button id="quickDuelBtn" class="mode-choice mode-choice--quick" type="button">
                 <span class="mode-choice-sigil" aria-hidden="true"><svg viewBox="0 0 32 32"><use href="#emblem-flame" /></svg></span>
-                <span class="mode-choice-copy">
-                  <strong>Quick Duel</strong>
-                  <span>Meet the next wandering mage. The duel begins the moment they sit.</span>
-                </span>
+            <span class="mode-choice-copy">
+              <strong>Quick Duel</strong>
+              <span>Meet the next wandering mage — or summon familiars for a table of up to six.</span>
+            </span>
                 <span class="mode-choice-arrow" aria-hidden="true"><svg viewBox="0 0 28 14"><use href="#emblem-arrow" /></svg></span>
               </button>
               <button id="privateDuelBtn" class="mode-choice" type="button">
                 <span class="mode-choice-sigil" aria-hidden="true"><svg viewBox="0 0 32 32"><use href="#emblem-letter" /></svg></span>
-                <span class="mode-choice-copy">
-                  <strong>Private Table</strong>
-                  <span>Open a room and invite a friend with a link.</span>
-                </span>
+            <span class="mode-choice-copy">
+              <strong>Private Table</strong>
+              <span>Open a room for up to six mages and invite friends with a link.</span>
+            </span>
                 <span class="mode-choice-arrow" aria-hidden="true"><svg viewBox="0 0 28 14"><use href="#emblem-arrow" /></svg></span>
               </button>
             </div>
@@ -583,23 +583,9 @@
         <p class="loading-sub">Lighting the dungeon candles…</p>
       </div>
 
-      <section id="inspectModal" class="modal inspect-modal" hidden role="dialog" aria-modal="true" aria-labelledby="inspectName">
+      <section id="inspectModal" class="modal inspect-modal" hidden role="dialog" aria-modal="true" aria-label="Card inspection">
         <div class="modal-backdrop" data-close-modal="inspect"></div>
-        <div class="inspect-layout">
-          <div id="inspectCardWrap" class="inspect-card-wrap">
-            <img id="inspectCardImage" alt="" />
-          </div>
-          <div class="inspect-info">
-            <p id="inspectCategory" class="panel-eyebrow"></p>
-            <h2 id="inspectName"></h2>
-            <p id="inspectDescription" class="inspect-description"></p>
-            <div id="inspectDefense" class="inspect-defense"></div>
-            <div class="inspect-actions">
-              <button class="btn-ghost btn-quiet" type="button" data-close-modal="inspect">Close</button>
-            </div>
-            <p id="inspectHint" class="inspect-hint"></p>
-          </div>
-        </div>
+        <canvas id="inspectCanvas" class="inspect-canvas" aria-label="3D card viewer. Drag to rotate, click the card to flip it, click outside the card or press Escape to close."></canvas>
       </section>
 
       <section id="specialModal" class="modal special-modal" hidden role="dialog" aria-modal="true" aria-labelledby="specialTitle">
