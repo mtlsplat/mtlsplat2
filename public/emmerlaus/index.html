@@ -15,9 +15,9 @@
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2307120f'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23d8b36a' stroke-width='2'/%3E%3Cpath d='M32 15l5.3 11.2L49 32l-11.7 5.8L32 49l-5.3-11.2L15 32l11.7-5.8z' fill='%23f1d28e'/%3E%3C/svg%3E"
     />
-    <script type="module" crossorigin src="./assets/three-BsA9T_i7.js"></script>
+    <script type="module" crossorigin src="./assets/three-g9ql8hwQ.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/eventLog-Bea3lYF1.js">
-    <link rel="stylesheet" crossorigin href="./assets/three-Ba75_RHF.css">
+    <link rel="stylesheet" crossorigin href="./assets/three-k-teJjt2.css">
   </head>
   <body>
     <!-- Illuminated-grimoire ornament sprite. Decorative only; every glyph is
@@ -383,6 +383,18 @@
           <span id="topbarTableLabel">AWAITING THE PARTY</span>
         </div>
         <nav class="top-actions" aria-label="Table controls">
+          <button id="qualityBtn" class="top-btn quality-btn" type="button" data-mode="full" title="Quality: Full — bloom, shadows, higher render scale. Switch to Fast." aria-label="Quality: Full. Switch to Fast quality." disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M4 7h6M14 7h6M4 17h2M10 17h10" />
+              <circle cx="12" cy="7" r="2.2" />
+              <circle cx="8" cy="17" r="2.2" />
+            </svg>
+            <span id="qualityLabel" class="quality-btn__label">Full</span>
+          </button>
+          <span id="fpsReadout" class="fps-readout" data-level="idle" title="Measured render frame rate">
+            <i class="fps-readout__dot" aria-hidden="true"></i>
+            <span id="fpsValue">— FPS</span>
+          </span>
           <button id="copyInviteBtn" class="top-btn" type="button" title="Copy an invitation link">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
               <path d="M10 13a5 5 0 0 0 7.5.5l2-2a5 5 0 0 0-7-7l-1.1 1.1" />
