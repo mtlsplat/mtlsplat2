@@ -3,7 +3,8 @@
   <head><script>window.EMMERLAUS_API_BASE="https://emerlaus-dungeon-hub.clovis-fauteux.workers.dev";window.EMMERLAUS_ASSET_BASE="./";</script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#05090b" />
+    <meta name="theme-color" content="#0a0705" />
+    <meta name="color-scheme" content="dark" />
     <title>Emmerlaüs — Dungeon Table | MTLSPLAT</title>
     <meta
       name="description"
@@ -14,24 +15,301 @@
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2307120f'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23d8b36a' stroke-width='2'/%3E%3Cpath d='M32 15l5.3 11.2L49 32l-11.7 5.8L32 49l-5.3-11.2L15 32l11.7-5.8z' fill='%23f1d28e'/%3E%3C/svg%3E"
     />
-    <script type="module" crossorigin src="./assets/three-oB048BTT.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/eventLog-D0vERhPw.js">
-    <link rel="stylesheet" crossorigin href="./assets/three-CC9sW-fV.css">
+    <script type="module" crossorigin src="./assets/three-DetuBvDh.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/eventLog-Dv7t5wDe.js">
+    <link rel="stylesheet" crossorigin href="./assets/three-DujWVjkY.css">
   </head>
   <body>
+    <!-- Illuminated-grimoire ornament sprite. Decorative only; every glyph is
+         referenced with <use> by the static crests below. -->
+    <svg class="grimoire-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="em-gold" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#fff0c2" />
+          <stop offset=".42" stop-color="#e8c57a" />
+          <stop offset=".72" stop-color="#c19345" />
+          <stop offset="1" stop-color="#8a5d24" />
+        </linearGradient>
+        <linearGradient id="em-gold-v" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#9b6d2c" />
+          <stop offset=".35" stop-color="#f2d690" />
+          <stop offset=".62" stop-color="#cf9f4d" />
+          <stop offset="1" stop-color="#8a5a22" />
+        </linearGradient>
+        <radialGradient id="em-crimson" cx=".35" cy=".28" r=".85">
+          <stop offset="0" stop-color="#b33a2b" />
+          <stop offset=".55" stop-color="#7a1d16" />
+          <stop offset="1" stop-color="#43100c" />
+        </radialGradient>
+        <linearGradient id="em-vellum" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#fbf0d4" />
+          <stop offset="1" stop-color="#d9bf8d" />
+        </linearGradient>
+        <radialGradient id="em-flame" cx=".5" cy=".72" r=".7">
+          <stop offset="0" stop-color="#fff7d2" />
+          <stop offset=".45" stop-color="#ffc964" />
+          <stop offset="1" stop-color="#c75a17" />
+        </radialGradient>
+        <linearGradient id="em-steel" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#eef3f6" />
+          <stop offset=".45" stop-color="#aab7c0" />
+          <stop offset="1" stop-color="#4c5962" />
+        </linearGradient>
+      </defs>
+
+      <symbol id="emblem-fleuron" viewBox="0 0 48 48">
+        <g fill="currentColor">
+          <path d="M24 4c3.4 5.6 4.4 11.6 0 18-4.4-6.4-3.4-12.4 0-18Z" />
+          <path d="M21.6 22.4C16.6 21 10.8 16.4 9 8.8c6 1.6 11 5.8 12.6 13.6Z" />
+          <path d="M26.4 22.4C31.4 21 37.2 16.4 39 8.8c-6 1.6-11 5.8-12.6 13.6Z" />
+          <rect x="13" y="23" width="22" height="5.4" rx="2.7" />
+          <path d="M21 28.4c.2 5.8-2.8 9.6-7.4 11.8 6 .6 10.2-2 10.4-6.8 0 4.8 4.2 7.4 10.2 6.8-4.4-2.2-7.4-6-7.2-11.8Z" />
+          <circle cx="6.4" cy="25.4" r="2.2" />
+          <circle cx="41.6" cy="25.4" r="2.2" />
+        </g>
+      </symbol>
+
+      <symbol id="emblem-flame" viewBox="0 0 32 32">
+        <path
+          d="M16.4 2.6c2.8 4.6 8.6 8 8.6 15.2 0 6.2-4 10.8-9 10.8s-9-4.2-9-10.6c0-4.6 3-7.6 4.6-11.6 1 3 2.2 4.4 3.6 5.2-.2-3.2.2-6.2 1.2-9Z"
+          fill="currentColor"
+        />
+        <path
+          d="M16.2 16.4c1.8 2.6 4 4.2 4 7.4 0 3-1.8 5-4 5s-4-2-4-5c0-2.4 1.8-3.6 2.6-6 .4 1.4 1 2.2 1.4 2.6Z"
+          fill="rgba(12, 8, 5, 0.35)"
+        />
+      </symbol>
+
+      <symbol id="emblem-letter" viewBox="0 0 32 32">
+        <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4.5" y="7.5" width="23" height="17" rx="2.2" />
+          <path d="M5.5 9.5 16 17l10.5-7.5" />
+        </g>
+        <circle cx="16" cy="21.2" r="3.4" fill="currentColor" />
+      </symbol>
+
+      <symbol id="emblem-arrow" viewBox="0 0 28 14">
+        <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 7h22" />
+          <path d="m18 2 6 5-6 5" />
+          <path d="m7 4.4 2.6 2.6L7 9.6" />
+        </g>
+      </symbol>
+
+      <symbol id="emblem-corner" viewBox="0 0 96 96">
+        <g fill="none" stroke="currentColor" stroke-linecap="round">
+          <path d="M6 50C6 26 26 6 50 6" stroke-width="1.8" />
+          <path d="M6 68C6 34 34 6 68 6" stroke-width="1" opacity=".5" />
+          <path d="M15 44c0-16 13-29 29-29" stroke-width="1" opacity=".65" />
+        </g>
+        <g fill="currentColor">
+          <path d="M18 31c2-9 8-15 18-19-3 9-9 15-18 19Z" />
+          <path d="M30 19c1-5 4-9 9-11-1 5-4 9-9 11Z" opacity=".8" />
+          <path d="M15 43c-5-1-8-4-10-9 5 2 8 5 10 9Z" />
+          <circle cx="10" cy="10" r="2.4" />
+          <path d="m22 21 7 7-7 7-7-7Z" opacity=".9" />
+        </g>
+      </symbol>
+
+      <symbol id="emblem-crest" viewBox="0 0 120 136">
+        <g fill="none" stroke="url(#em-gold)" stroke-width="2.2" stroke-linecap="round">
+          <path d="M22 86c-9 3-14 10-11 17 2 6 9 8 14 4 4-3 4-8 0-11" />
+          <path d="M98 86c9 3 14 10 11 17-2 6-9 8-14 4-4-3-4-8 0-11" />
+        </g>
+        <g fill="url(#em-gold)">
+          <path d="M13 91c-5-1-8-4-10-8 5 1 8 4 10 8Z" />
+          <path d="M9 100c-4-2-6-6-6-11 4 3 6 7 6 11Z" />
+          <path d="M107 91c5-1 8-4 10-8-5 1-8 4-10 8Z" />
+          <path d="M111 100c4-2 6-6 6-11-4 3-6 7-6 11Z" />
+        </g>
+        <path
+          d="M60 2c5 8 11 13 11 21 0 7-5 12-11 12s-11-5-11-12c0-5 3-8 5-12 2 3 4 5 6 6-1-5-.5-10 0-15Z"
+          fill="url(#em-flame)"
+          stroke="#c98f3b"
+          stroke-width="1.2"
+        />
+        <path d="M60 13c2 3 4 6 4 10 0 3-2 5-4 5s-4-2-4-5c0-3 2-5 4-10Z" fill="#fff1b8" opacity=".75" />
+        <path
+          d="M60 27c14 6 28 8 34 9v32c0 24-14 40-34 50-20-10-34-26-34-50V36c6-1 20-3 34-9Z"
+          fill="url(#em-crimson)"
+          stroke="url(#em-gold)"
+          stroke-width="3"
+        />
+        <path
+          d="M60 33c11 5 22 6 28 7v28c0 20-11 33-28 42-17-9-28-22-28-42V40c6-1 17-2 28-7Z"
+          fill="none"
+          stroke="rgba(255, 230, 168, 0.5)"
+          stroke-width="1"
+        />
+        <path
+          d="M36 70c8-3 17-2 24 2v19c-7-4-16-5-24-2Z"
+          fill="url(#em-vellum)"
+          stroke="url(#em-gold)"
+          stroke-width="1.4"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M84 70c-8-3-17-2-24 2v19c7-4 16-5 24-2Z"
+          fill="url(#em-vellum)"
+          stroke="url(#em-gold)"
+          stroke-width="1.4"
+          stroke-linejoin="round"
+        />
+        <path d="M60 72v19" stroke="url(#em-gold)" stroke-width="1.6" />
+        <g fill="none" stroke="rgba(112, 66, 20, 0.55)" stroke-width="1" stroke-linecap="round">
+          <path d="M41 75c4-1 8-.6 12 .8M41 80c4-1 8-.6 12 .8M41 85c4-1 8-.6 12 .8" />
+          <path d="M79 75c-4-1-8-.6-12 .8M79 80c-4-1-8-.6-12 .8M79 85c-4-1-8-.6-12 .8" />
+        </g>
+        <path
+          d="M60 43c4 6 8 9 8 14 0 5-3.6 8-8 8s-8-3-8-8c0-3 2-5 3.4-8 1 2 2 3 3.4 3.6-.4-3.6 0-6.6 1.2-9.6Z"
+          fill="url(#em-flame)"
+        />
+        <circle cx="60" cy="60" r="2.2" fill="#fff2c2" />
+        <circle cx="34" cy="48" r="1.6" fill="#f4d795" />
+        <circle cx="86" cy="48" r="1.6" fill="#f4d795" />
+        <path d="m34 58 1 2.4 2.4 1-2.4 1-1 2.4-1-2.4-2.4-1 2.4-1Z" fill="#f4d795" opacity=".8" />
+        <path d="m86 58 1 2.4 2.4 1-2.4 1-1 2.4-1-2.4-2.4-1 2.4-1Z" fill="#f4d795" opacity=".8" />
+        <path
+          d="M30 116c20 8 40 8 60 0l-5 13c-16 5-34 5-50 0Z"
+          fill="url(#em-crimson)"
+          stroke="url(#em-gold)"
+          stroke-width="1.8"
+          stroke-linejoin="round"
+        />
+        <path d="M40 122c12 4 28 4 40 0" fill="none" stroke="rgba(255, 232, 180, 0.5)" stroke-width="1.2" />
+      </symbol>
+
+      <symbol id="emblem-crown" viewBox="0 0 140 112">
+        <g fill="none" stroke="url(#em-gold)" stroke-width="1.6" stroke-linecap="round" opacity=".6">
+          <path d="M70 2v7" />
+          <path d="m45 9 3 6" />
+          <path d="m95 9-3 6" />
+          <path d="m24 23 5 5" />
+          <path d="m116 23-5 5" />
+        </g>
+        <g fill="url(#em-gold)" opacity=".9">
+          <path d="M37 94c-10-2-18-8-23-17 9 3 17 8 23 17Z" />
+          <path d="M29 83c-8-4-13-11-15-20 8 4 13 11 15 20Z" />
+          <path d="M22 70c-5-5-8-12-8-19 5 5 8 12 8 19Z" />
+          <path d="M103 94c10-2 18-8 23-17-9 3-17 8-23 17Z" />
+          <path d="M111 83c8-4 13-11 15-20-8 4-13 11-15 20Z" />
+          <path d="M118 70c5-5 8-12 8-19-5 5-8 12-8 19Z" />
+        </g>
+        <g fill="none" stroke="url(#em-gold)" stroke-width="2" stroke-linecap="round" opacity=".7">
+          <path d="M42 96c-10 0-18-4-25-11" />
+          <path d="M98 96c10 0 18-4 25-11" />
+        </g>
+        <path
+          d="M36 80 24 42l24 14L50 26l20 14 20-14 2 28 24-14-12 38Z"
+          fill="url(#em-gold)"
+          stroke="#6f4a1b"
+          stroke-width="2.4"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M38 74 30 48l18 10 4-22 14 10 14-10 4 22 18-10-8 26Z"
+          fill="none"
+          stroke="rgba(255, 246, 214, 0.55)"
+          stroke-width="1.1"
+          stroke-linejoin="round"
+        />
+        <rect x="33" y="78" width="74" height="18" rx="4.5" fill="url(#em-gold-v)" stroke="#6f4a1b" stroke-width="2.4" />
+        <rect x="37" y="82" width="66" height="10" rx="2.5" fill="none" stroke="rgba(255, 246, 214, 0.45)" stroke-width="1" />
+        <circle cx="49" cy="87" r="4.2" fill="url(#em-crimson)" stroke="#f4d795" stroke-width="1.2" />
+        <circle cx="70" cy="87" r="4.8" fill="url(#em-crimson)" stroke="#f4d795" stroke-width="1.2" />
+        <circle cx="91" cy="87" r="4.2" fill="url(#em-crimson)" stroke="#f4d795" stroke-width="1.2" />
+        <circle cx="24" cy="40" r="5.2" fill="#fff2cb" stroke="#b8863c" stroke-width="1.4" />
+        <circle cx="50" cy="25" r="5.2" fill="#fff2cb" stroke="#b8863c" stroke-width="1.4" />
+        <circle cx="70" cy="12" r="6.2" fill="#fff2cb" stroke="#b8863c" stroke-width="1.4" />
+        <circle cx="90" cy="25" r="5.2" fill="#fff2cb" stroke="#b8863c" stroke-width="1.4" />
+        <circle cx="116" cy="40" r="5.2" fill="#fff2cb" stroke="#b8863c" stroke-width="1.4" />
+        <path
+          d="M52 98c2 4 7 4 9 0M65 99c3 5 9 5 12 0M82 98c2 4 7 4 9 0"
+          fill="none"
+          stroke="url(#em-gold)"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          opacity=".75"
+        />
+      </symbol>
+
+      <symbol id="emblem-broken-blade" viewBox="0 0 140 112">
+        <circle cx="70" cy="58" r="48" fill="none" stroke="url(#em-steel)" stroke-width="2" opacity=".5" />
+        <circle
+          cx="70"
+          cy="58"
+          r="41"
+          fill="none"
+          stroke="url(#em-gold)"
+          stroke-width="1.3"
+          opacity=".35"
+          stroke-dasharray="2 7"
+          stroke-linecap="round"
+        />
+        <g fill="none" stroke="#9b8a6a" stroke-width="2.2" stroke-linecap="round" opacity=".8">
+          <path d="M32 92c-10-2-17-8-20-18" />
+          <path d="M108 92c10-2 17-8 20-18" />
+        </g>
+        <g fill="#7b6a4c" opacity=".85">
+          <path d="M20 80c-7-3-11-8-13-15 6 3 11 8 13 15Z" />
+          <path d="M120 80c7-3 11-8 13-15-6 3-11 8-13 15Z" />
+          <path d="M27 90c-5-4-7-10-6-17 4 5 7 10 6 17Z" />
+          <path d="M113 90c5-4 7-10 6-17-4 5-7 10-6 17Z" />
+        </g>
+        <rect x="64" y="12" width="12" height="30" rx="4" fill="#3a2c1b" stroke="url(#em-gold)" stroke-width="1.6" />
+        <g stroke="rgba(230, 200, 130, 0.55)" stroke-width="1">
+          <path d="M66 18h8M66 23h8M66 28h8M66 33h8" />
+        </g>
+        <circle cx="70" cy="9" r="6.2" fill="url(#em-gold-v)" stroke="#6f4a1b" stroke-width="1.6" />
+        <rect x="42" y="37" width="56" height="9" rx="4.5" fill="url(#em-gold-v)" stroke="#5d431f" stroke-width="1.8" />
+        <circle cx="45" cy="41.5" r="4" fill="url(#em-gold)" stroke="#5d431f" stroke-width="1.2" />
+        <circle cx="95" cy="41.5" r="4" fill="url(#em-gold)" stroke="#5d431f" stroke-width="1.2" />
+        <path
+          d="M56 48h28l-2 28-6-7-5 10-5-9-5 8Z"
+          fill="url(#em-steel)"
+          stroke="#2a333a"
+          stroke-width="2.2"
+          stroke-linejoin="round"
+        />
+        <path d="M70 51v22" stroke="rgba(24, 31, 37, 0.55)" stroke-width="1.4" />
+        <path d="M63 51l4 17M77 51l-3 15" stroke="rgba(255, 255, 255, 0.32)" stroke-width="1.2" />
+        <path d="m62 71 6 5 4-8 4 6-2 4-4-4-3 5-4-3Z" fill="#8f2119" opacity=".9" />
+        <path
+          d="m52 86 20 6-8 15-17-9Z"
+          fill="url(#em-steel)"
+          stroke="#2a333a"
+          stroke-width="2.2"
+          stroke-linejoin="round"
+        />
+        <path d="m58 92-1 9" stroke="rgba(255, 255, 255, 0.32)" stroke-width="1.2" />
+        <circle cx="36" cy="55" r="1.8" fill="#d0513c" />
+        <circle cx="104" cy="50" r="1.5" fill="#d0513c" />
+        <circle cx="97" cy="74" r="1.2" fill="#b3402f" />
+      </symbol>
+    </svg>
+
     <div id="app" class="arcane-app is-loading" data-phase="loading">
       <canvas
         id="stage"
-        aria-label="A candlelit dungeon chamber with a carved stone table, arcane runes, and two mages seated across from each other."
+        aria-label="A first-person view from a candlelit dungeon table: your cards in hand, arcane runes on the carved stone, and a rival mage across the table."
         role="img"
       ></canvas>
       <div class="scene-vignette" aria-hidden="true"></div>
       <div class="scene-grain" aria-hidden="true"></div>
+      <div class="grimoire-frame" aria-hidden="true">
+        <svg class="grimoire-frame__corner grimoire-frame__corner--tl" viewBox="0 0 96 96"><use href="#emblem-corner" /></svg>
+        <svg class="grimoire-frame__corner grimoire-frame__corner--tr" viewBox="0 0 96 96"><use href="#emblem-corner" /></svg>
+        <svg class="grimoire-frame__corner grimoire-frame__corner--bl" viewBox="0 0 96 96"><use href="#emblem-corner" /></svg>
+        <svg class="grimoire-frame__corner grimoire-frame__corner--br" viewBox="0 0 96 96"><use href="#emblem-corner" /></svg>
+      </div>
 
       <div id="webglFallback" class="webgl-fallback" hidden>
         <div class="fallback-card">
           <span class="fallback-mark" aria-hidden="true">E</span>
           <p class="eyebrow">THE DUNGEON GATE IS SEALED</p>
+          <div class="rule-ornament fallback-rule" aria-hidden="true">
+            <span></span><svg viewBox="0 0 48 48"><use href="#emblem-fleuron" /></svg><span></span>
+          </div>
           <h2>The table could not be opened in this browser.</h2>
           <p>Enable WebGL 2 or try a current version of Chrome, Edge, Firefox, or Safari.</p>
           <div class="fallback-actions">
@@ -75,35 +353,43 @@
 
       <section id="modeGate" class="mode-gate" hidden role="dialog" aria-modal="true" aria-labelledby="modeTitle">
         <div class="mode-card">
-          <p class="panel-eyebrow">EMMERLAÜS · DUNGEON TABLE</p>
-          <h2 id="modeTitle">Take a seat, mage.</h2>
-          <p class="mode-lede">The candles are lit and the deck is restless. How will you find your rival?</p>
-          <div class="mode-choices">
-            <button id="quickDuelBtn" class="mode-choice mode-choice--quick" type="button">
-              <span class="mode-choice-sigil" aria-hidden="true">✦</span>
-              <span class="mode-choice-copy">
-                <strong>Quick Duel</strong>
-                <span>Meet the next wandering mage. The duel begins the moment they sit.</span>
-              </span>
-              <span class="mode-choice-arrow" aria-hidden="true">→</span>
-            </button>
-            <button id="privateDuelBtn" class="mode-choice" type="button">
-              <span class="mode-choice-sigil" aria-hidden="true">✉</span>
-              <span class="mode-choice-copy">
-                <strong>Private Table</strong>
-                <span>Open a room and invite a friend with a link.</span>
-              </span>
-              <span class="mode-choice-arrow" aria-hidden="true">→</span>
-            </button>
+          <span class="wax-seal mode-seal" aria-hidden="true">E</span>
+          <div class="codex-page">
+            <svg class="mode-crest" viewBox="0 0 120 136" aria-hidden="true"><use href="#emblem-crest" /></svg>
+            <p class="panel-eyebrow">EMMERLAÜS · DUNGEON TABLE</p>
+            <h2 id="modeTitle">Take a seat, mage.</h2>
+            <p class="mode-lede">The candles are lit and the deck is restless. How will you find your rival?</p>
+            <div class="rule-ornament mode-rule" aria-hidden="true">
+              <span></span><svg viewBox="0 0 48 48"><use href="#emblem-fleuron" /></svg><span></span>
+            </div>
+            <div class="mode-choices">
+              <button id="quickDuelBtn" class="mode-choice mode-choice--quick" type="button">
+                <span class="mode-choice-sigil" aria-hidden="true"><svg viewBox="0 0 32 32"><use href="#emblem-flame" /></svg></span>
+                <span class="mode-choice-copy">
+                  <strong>Quick Duel</strong>
+                  <span>Meet the next wandering mage. The duel begins the moment they sit.</span>
+                </span>
+                <span class="mode-choice-arrow" aria-hidden="true"><svg viewBox="0 0 28 14"><use href="#emblem-arrow" /></svg></span>
+              </button>
+              <button id="privateDuelBtn" class="mode-choice" type="button">
+                <span class="mode-choice-sigil" aria-hidden="true"><svg viewBox="0 0 32 32"><use href="#emblem-letter" /></svg></span>
+                <span class="mode-choice-copy">
+                  <strong>Private Table</strong>
+                  <span>Open a room and invite a friend with a link.</span>
+                </span>
+                <span class="mode-choice-arrow" aria-hidden="true"><svg viewBox="0 0 28 14"><use href="#emblem-arrow" /></svg></span>
+              </button>
+            </div>
+            <p id="modeStatus" class="mode-status" role="status" aria-live="polite"></p>
+            <p class="mode-footnote">Original Emmerlaüs rules · four expansions · one shared deck</p>
           </div>
-          <p id="modeStatus" class="mode-status" role="status" aria-live="polite"></p>
-          <p class="mode-footnote">Original Emmerlaüs rules · four expansions · one shared deck</p>
         </div>
       </section>
 
       <section id="lobby" class="lobby-screen" aria-label="Game lobby">
         <div class="lobby-main">
           <div class="lobby-heading">
+            <svg class="lobby-crest" viewBox="0 0 120 136" aria-hidden="true"><use href="#emblem-crest" /></svg>
             <p class="eyebrow"><span></span> A MTLSPLAT TABLE <span></span></p>
             <h1 class="lobby-title">
               <span class="title-small">Emmerlaüs</span>
@@ -115,7 +401,7 @@
           </div>
 
           <div class="sigil-divider" aria-hidden="true">
-            <span></span><i>✦</i><span></span>
+            <span></span><i><svg viewBox="0 0 48 48"><use href="#emblem-fleuron" /></svg></i><span></span>
           </div>
 
           <div class="identity-row">
@@ -135,7 +421,7 @@
             </button>
             <button id="startBtn" class="btn-primary" type="button" disabled>
               <span id="startBtnLabel">Enter the Dungeon</span>
-              <span class="button-arrow" aria-hidden="true">→</span>
+              <span class="button-arrow" aria-hidden="true"><svg viewBox="0 0 28 14"><use href="#emblem-arrow" /></svg></span>
             </button>
           </div>
           <p id="lobbyHint" class="lobby-hint">At least two seats are needed. Summon a familiar to begin.</p>
@@ -198,7 +484,7 @@
           </div>
         </div>
         <div id="discardZone" class="discard-zone" aria-label="Discard zone">
-          <span class="discard-glyph" aria-hidden="true">✦</span>
+          <span class="discard-glyph" aria-hidden="true"><svg viewBox="0 0 32 32"><use href="#emblem-flame" /></svg></span>
           <span id="discardLabel">Discard</span>
         </div>
         <div id="responseActions" class="response-actions" hidden>
@@ -222,8 +508,16 @@
       </section>
 
       <div id="loading" class="loading-screen">
-        <div class="loading-crest">✦</div>
+        <svg class="loading-corner loading-corner--tl" viewBox="0 0 96 96" aria-hidden="true"><use href="#emblem-corner" /></svg>
+        <svg class="loading-corner loading-corner--tr" viewBox="0 0 96 96" aria-hidden="true"><use href="#emblem-corner" /></svg>
+        <svg class="loading-corner loading-corner--bl" viewBox="0 0 96 96" aria-hidden="true"><use href="#emblem-corner" /></svg>
+        <svg class="loading-corner loading-corner--br" viewBox="0 0 96 96" aria-hidden="true"><use href="#emblem-corner" /></svg>
+        <p class="loading-kicker">A MTLSPLAT TABLE</p>
+        <svg class="loading-crest" viewBox="0 0 120 136" aria-hidden="true"><use href="#emblem-crest" /></svg>
         <p class="loading-title">EMMERLAÜS</p>
+        <div class="rule-ornament loading-rule" aria-hidden="true">
+          <span></span><svg viewBox="0 0 48 48"><use href="#emblem-fleuron" /></svg><span></span>
+        </div>
         <p class="loading-sub">Lighting the dungeon candles…</p>
       </div>
 
@@ -256,14 +550,23 @@
           <h2 id="specialTitle"></h2>
           <p id="specialBody"></p>
           <div id="specialOptions" class="special-options"></div>
+          <span class="wax-seal modal-seal" aria-hidden="true">E</span>
         </div>
       </section>
 
       <section id="victoryModal" class="modal victory-modal" hidden role="dialog" aria-modal="true" aria-labelledby="victoryTitle">
         <div class="modal-backdrop"></div>
         <div class="victory-card">
+          <div class="victory-crest" aria-hidden="true">
+            <svg class="victory-crest__win" viewBox="0 0 140 112"><use href="#emblem-crown" /></svg>
+            <svg class="victory-crest__fall" viewBox="0 0 140 112"><use href="#emblem-broken-blade" /></svg>
+            <svg class="victory-crest__neutral" viewBox="0 0 120 136"><use href="#emblem-crest" /></svg>
+          </div>
           <p class="panel-eyebrow">THE DUNGEON FALLS SILENT</p>
-          <h2 id="victoryTitle">Victory</h2>
+          <h2 id="victoryTitle"></h2>
+          <div class="rule-ornament victory-rule" aria-hidden="true">
+            <span></span><svg viewBox="0 0 48 48"><use href="#emblem-fleuron" /></svg><span></span>
+          </div>
           <p id="victoryBody"></p>
           <button id="victoryAgainBtn" class="btn-primary" type="button">Return to the Antechamber</button>
         </div>
