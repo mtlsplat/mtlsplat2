@@ -15,9 +15,9 @@
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2307120f'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23d8b36a' stroke-width='2'/%3E%3Cpath d='M32 15l5.3 11.2L49 32l-11.7 5.8L32 49l-5.3-11.2L15 32l11.7-5.8z' fill='%23f1d28e'/%3E%3C/svg%3E"
     />
-    <script type="module" crossorigin src="./assets/three-BLdvZ5Kg.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/eventLog-Bea3lYF1.js">
-    <link rel="stylesheet" crossorigin href="./assets/three-qMxeDWNW.css">
+    <script type="module" crossorigin src="./assets/three-ciWO9e9-.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/eventLog-Dd4_PHwk.js">
+    <link rel="stylesheet" crossorigin href="./assets/three-D3teUaYT.css">
   </head>
   <body>
     <!-- Illuminated-grimoire ornament sprite. Decorative only; every glyph is
@@ -355,21 +355,21 @@
       <div id="webglFallback" class="webgl-fallback" hidden>
         <div class="fallback-card">
           <span class="fallback-mark" aria-hidden="true">E</span>
-          <p class="eyebrow">THE DUNGEON GATE IS SEALED</p>
+          <p class="eyebrow" data-i18n="fallback.eyebrow">THE DUNGEON GATE IS SEALED</p>
           <div class="rule-ornament fallback-rule" aria-hidden="true">
             <span></span><svg viewBox="0 0 48 48"><use href="#emblem-fleuron" /></svg><span></span>
           </div>
-          <h2>The table could not be opened in this browser.</h2>
-          <p>Enable WebGL 2 or try a current version of Chrome, Edge, Firefox, or Safari.</p>
+          <h2 data-i18n="fallback.title">The table could not be opened in this browser.</h2>
+          <p data-i18n="fallback.body">Enable WebGL 2 or try a current version of Chrome, Edge, Firefox, or Safari.</p>
           <div class="fallback-actions">
-            <button class="btn-primary" type="button" onclick="window.location.reload()">Try again</button>
-            <a class="btn-ghost" href="../">Back to MTLSPLAT</a>
+            <button class="btn-primary" type="button" onclick="window.location.reload()" data-i18n="fallback.retry">Try again</button>
+            <a class="btn-ghost" href="../" data-i18n="fallback.back">Back to MTLSPLAT</a>
           </div>
         </div>
       </div>
 
       <header class="topbar">
-        <a class="brand" href="../" aria-label="Back to MTLSPLAT">
+        <a class="brand" href="../" aria-label="Back to MTLSPLAT" data-i18n-aria-label="a11y.backToMtlsplat">
           <span class="brand-mark" aria-hidden="true">M</span>
           <span class="brand-type">
             <span class="brand-word">MTLSPLAT</span>
@@ -378,48 +378,56 @@
         </a>
         <div class="topbar-center" aria-hidden="true">
           <span class="pulse-dot"></span>
-          <span>THE DUNGEON TABLE</span>
+          <span class="topbar-center__prefix" data-i18n="top.dungeonTable">THE DUNGEON TABLE</span>
           <span class="topbar-rule"></span>
-          <span id="topbarTableLabel">AWAITING THE PARTY</span>
+          <span id="topbarTableLabel" data-i18n="top.awaitingParty">AWAITING THE PARTY</span>
         </div>
-        <nav class="top-actions" aria-label="Table controls">
-          <button id="qualityBtn" class="top-btn quality-btn" type="button" data-mode="full" title="Quality: Full — bloom, shadows, higher render scale. Switch to Fast." aria-label="Quality: Full. Switch to Fast quality." disabled>
+        <nav class="top-actions" aria-label="Table controls" data-i18n-aria-label="a11y.tableControls">
+          <button id="qualityBtn" class="top-btn quality-btn" type="button" data-mode="full" title="Quality: Full — bloom, shadows, higher render scale. Switch to Fast." aria-label="Quality: Full. Switch to Fast quality." data-i18n-title="quality.fullTitle" data-i18n-aria-label="quality.fullAria" disabled>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
               <path d="M4 7h6M14 7h6M4 17h2M10 17h10" />
               <circle cx="12" cy="7" r="2.2" />
               <circle cx="8" cy="17" r="2.2" />
             </svg>
-            <span id="qualityLabel" class="quality-btn__label">Full</span>
+            <span id="qualityLabel" class="quality-btn__label" data-i18n="quality.full">Full</span>
           </button>
-          <span id="fpsReadout" class="fps-readout" data-level="idle" title="Measured render frame rate">
+          <span id="fpsReadout" class="fps-readout" data-level="idle" title="Measured render frame rate" data-i18n-title="top.fpsTitle">
             <i class="fps-readout__dot" aria-hidden="true"></i>
             <span id="fpsValue">— FPS</span>
           </span>
-          <button id="copyInviteBtn" class="top-btn" type="button" title="Copy an invitation link">
+          <div class="lang-toggle" role="group" aria-label="Language" data-i18n-aria-label="a11y.language">
+            <button id="langEnBtn" class="lang-toggle__btn" type="button" data-lang="en" aria-pressed="true" title="English" aria-label="English" data-i18n-title="a11y.languageEnglish" data-i18n-aria-label="a11y.languageEnglish">EN</button>
+            <button id="langFrBtn" class="lang-toggle__btn" type="button" data-lang="fr" aria-pressed="false" title="French" aria-label="French" data-i18n-title="a11y.languageFrench" data-i18n-aria-label="a11y.languageFrench">FR</button>
+          </div>
+          <button id="copyInviteBtn" class="top-btn" type="button" title="Copy an invitation link" aria-label="Copy an invitation link" data-i18n-title="top.copyInviteTitle" data-i18n-aria-label="top.copyInviteTitle">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
               <path d="M10 13a5 5 0 0 0 7.5.5l2-2a5 5 0 0 0-7-7l-1.1 1.1" />
               <path d="M14 11a5 5 0 0 0-7.5-.5l-2 2a5 5 0 0 0 7 7l1.1-1.1" />
             </svg>
-            <span>Invite</span>
+            <span data-i18n="top.invite">Invite</span>
           </button>
-          <button id="soundBtn" class="top-btn" type="button" aria-pressed="true" title="Toggle sound (M)">
+          <button id="soundBtn" class="top-btn" type="button" aria-pressed="true" title="Toggle sound (M)" aria-label="Toggle sound (M)" data-i18n-title="top.soundTitle" data-i18n-aria-label="top.soundTitle">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
               <path d="M4 9v6h4l5 4V5L8 9z" />
               <path class="sound-wave" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11" />
             </svg>
-            <span id="soundLabel">Sound on</span>
+            <span id="soundLabel" data-i18n="top.soundOn">Sound on</span>
           </button>
         </nav>
       </header>
 
       <section id="modeGate" class="mode-gate" hidden role="dialog" aria-modal="true" aria-labelledby="modeTitle">
+        <div class="lang-toggle mode-lang-toggle" role="group" aria-label="Language" data-i18n-aria-label="a11y.language">
+          <button class="lang-toggle__btn" type="button" data-lang="en" aria-pressed="true" title="English" aria-label="English" data-i18n-title="a11y.languageEnglish" data-i18n-aria-label="a11y.languageEnglish">EN</button>
+          <button class="lang-toggle__btn" type="button" data-lang="fr" aria-pressed="false" title="French" aria-label="French" data-i18n-title="a11y.languageFrench" data-i18n-aria-label="a11y.languageFrench">FR</button>
+        </div>
         <div class="mode-card">
           <span class="wax-seal mode-seal" aria-hidden="true">E</span>
           <div class="codex-page">
             <svg class="mode-crest" viewBox="0 0 120 136" aria-hidden="true"><use href="#emblem-crest" /></svg>
-            <p class="panel-eyebrow">EMMERLAÜS · DUNGEON TABLE</p>
-            <h2 id="modeTitle">Take a seat, mage.</h2>
-            <p class="mode-lede">The candles are lit and the deck is restless. How will you find your rival?</p>
+            <p class="panel-eyebrow" data-i18n="gate.eyebrow">EMMERLAÜS · DUNGEON TABLE</p>
+            <h2 id="modeTitle" data-i18n="gate.title">Take a seat, mage.</h2>
+            <p class="mode-lede" data-i18n="gate.lede">The candles are lit and the deck is restless. How will you find your rival?</p>
             <div class="rule-ornament mode-rule" aria-hidden="true">
               <span></span><svg viewBox="0 0 48 48"><use href="#emblem-fleuron" /></svg><span></span>
             </div>
@@ -427,36 +435,36 @@
               <button id="quickDuelBtn" class="mode-choice mode-choice--quick" type="button">
                 <span class="mode-choice-sigil" aria-hidden="true"><svg viewBox="0 0 32 32"><use href="#emblem-flame" /></svg></span>
             <span class="mode-choice-copy">
-              <strong>Quick Duel</strong>
-              <span>Meet the next wandering mage — or summon familiars for a table of up to six.</span>
+              <strong data-i18n="gate.quickTitle">Quick Duel</strong>
+              <span data-i18n="gate.quickBody">Meet the next wandering mage — or summon familiars for a table of up to six.</span>
             </span>
                 <span class="mode-choice-arrow" aria-hidden="true"><svg viewBox="0 0 28 14"><use href="#emblem-arrow" /></svg></span>
               </button>
               <button id="privateDuelBtn" class="mode-choice" type="button">
                 <span class="mode-choice-sigil" aria-hidden="true"><svg viewBox="0 0 32 32"><use href="#emblem-letter" /></svg></span>
             <span class="mode-choice-copy">
-              <strong>Private Table</strong>
-              <span>Open a room for up to six mages and invite friends with a link.</span>
+              <strong data-i18n="gate.privateTitle">Private Table</strong>
+              <span data-i18n="gate.privateBody">Open a room for up to six mages and invite friends with a link.</span>
             </span>
                 <span class="mode-choice-arrow" aria-hidden="true"><svg viewBox="0 0 28 14"><use href="#emblem-arrow" /></svg></span>
               </button>
             </div>
             <p id="modeStatus" class="mode-status" role="status" aria-live="polite"></p>
-            <p class="mode-footnote">Original Emmerlaüs rules · four expansions · one shared deck</p>
+            <p class="mode-footnote" data-i18n="gate.footnote">Original Emmerlaüs rules · four expansions · one shared deck</p>
           </div>
         </div>
       </section>
 
-      <section id="lobby" class="lobby-screen" aria-label="Game lobby">
+      <section id="lobby" class="lobby-screen" aria-label="Game lobby" data-i18n-aria-label="a11y.gameLobby">
         <div class="lobby-main">
           <div class="lobby-heading">
             <svg class="lobby-crest" viewBox="0 0 120 136" aria-hidden="true"><use href="#emblem-crest" /></svg>
-            <p class="eyebrow"><span></span> A MTLSPLAT TABLE <span></span></p>
+            <p class="eyebrow"><span></span> <span data-i18n="lobby.kicker">A MTLSPLAT TABLE</span> <span></span></p>
             <h1 class="lobby-title">
               <span class="title-small">Emmerlaüs</span>
-              <span class="title-large">Dungeon Table</span>
+              <span class="title-large" data-i18n="lobby.titleLarge">Dungeon Table</span>
             </h1>
-            <p class="lede">
+            <p class="lede" data-i18n="lobby.lede">
               Two mages. One shared deck. A chamber that has been waiting a very long time for someone to play a card.
             </p>
           </div>
@@ -467,63 +475,63 @@
 
           <div class="identity-row">
             <label class="name-field">
-              <span class="field-label">YOUR MAGE</span>
-              <input id="nameInput" type="text" maxlength="24" autocomplete="off" spellcheck="false" aria-label="Your display name" />
+              <span class="field-label" data-i18n="lobby.yourMage">YOUR MAGE</span>
+              <input id="nameInput" type="text" maxlength="24" autocomplete="off" spellcheck="false" aria-label="Your display name" data-i18n-aria-label="lobby.nameAria" />
             </label>
-            <div id="startingHealthField" class="health-field" title="Starting health for every mage and familiar.">
-              <label class="field-label" for="startingHealthInput">STARTING HEALTH</label>
+            <div id="startingHealthField" class="health-field" title="Starting health for every mage and familiar." data-i18n-title="lobby.healthFieldTitle">
+              <label class="field-label" for="startingHealthInput" data-i18n="lobby.startingHealth">STARTING HEALTH</label>
               <div class="health-stepper">
-                <button id="healthDownBtn" class="health-step" type="button" aria-label="Decrease starting health" title="Decrease starting health" disabled>−</button>
-                <input id="startingHealthInput" class="health-input" type="number" inputmode="numeric" min="1" max="9999" step="1" value="50" aria-label="Starting health for all players" title="Starting health for every player" disabled />
-                <button id="healthUpBtn" class="health-step" type="button" aria-label="Increase starting health" title="Increase starting health" disabled>+</button>
+                <button id="healthDownBtn" class="health-step" type="button" aria-label="Decrease starting health" title="Decrease starting health" data-i18n-aria-label="lobby.healthDown" data-i18n-title="lobby.healthDown" disabled>−</button>
+                <input id="startingHealthInput" class="health-input" type="number" inputmode="numeric" min="1" max="9999" step="1" value="50" aria-label="Starting health for all players" title="Starting health for every player" data-i18n-aria-label="lobby.healthInputAria" data-i18n-title="lobby.healthInputTitle" disabled />
+                <button id="healthUpBtn" class="health-step" type="button" aria-label="Increase starting health" title="Increase starting health" data-i18n-aria-label="lobby.healthUp" data-i18n-title="lobby.healthUp" disabled>+</button>
               </div>
             </div>
           </div>
 
-          <div id="lobbySeats" class="lobby-seats" aria-label="Players at the table"></div>
+          <div id="lobbySeats" class="lobby-seats" aria-label="Players at the table" data-i18n-aria-label="a11y.playersAtTable"></div>
 
           <div class="lobby-actions">
             <button id="addBotBtn" class="btn-ghost" type="button">
               <span class="btn-icon" aria-hidden="true">+</span>
-              <span id="addBotLabel">Summon a Bot</span>
+              <span id="addBotLabel" data-i18n="lobby.summonBot">Summon a Bot</span>
             </button>
             <button id="startBtn" class="btn-primary" type="button" disabled>
-              <span id="startBtnLabel">Enter the Dungeon</span>
+              <span id="startBtnLabel" data-i18n="lobby.enterDungeon">Enter the Dungeon</span>
               <span class="button-arrow" aria-hidden="true"><svg viewBox="0 0 28 14"><use href="#emblem-arrow" /></svg></span>
             </button>
           </div>
-          <p id="lobbyHint" class="lobby-hint">At least two seats are needed. Summon a familiar to begin.</p>
+          <p id="lobbyHint" class="lobby-hint" data-i18n="lobby.hintDefault">At least two seats are needed. Summon a familiar to begin.</p>
         </div>
 
-        <aside class="lobby-side" aria-label="Room details">
+        <aside class="lobby-side" aria-label="Room details" data-i18n-aria-label="a11y.roomDetails">
           <div class="side-panel">
-            <p class="panel-eyebrow">INVITATION</p>
+            <p class="panel-eyebrow" data-i18n="lobby.invitation">INVITATION</p>
             <div class="invite-code-row">
-              <span class="invite-label">Room</span>
+              <span class="invite-label" data-i18n="lobby.room">Room</span>
               <strong id="roomCode" class="invite-code">—</strong>
             </div>
-            <button id="sideCopyInviteBtn" class="text-link" type="button">Copy invitation link</button>
+            <button id="sideCopyInviteBtn" class="text-link" type="button" data-i18n="lobby.copyLink">Copy invitation link</button>
             <p id="connectionStatus" class="connection-status"><i></i> Connecting to the table…</p>
           </div>
           <div class="side-panel side-panel--expansions">
-            <p class="panel-eyebrow">THE DECK VAULT</p>
+            <p class="panel-eyebrow" data-i18n="lobby.deckVault">THE DECK VAULT</p>
             <div id="expansionList" class="expansion-list"></div>
-            <p class="side-note">The host can unseal the available expansions before the first card is drawn.</p>
+            <p class="side-note" data-i18n="lobby.deckVaultNote">The host can unseal the available expansions before the first card is drawn.</p>
           </div>
           <div class="side-panel side-panel--lore">
-            <p class="panel-eyebrow">Tonight's game</p>
-            <p class="lore-quote">“The cards do not care who wins. They are only curious what you will risk.”</p>
-            <p class="lore-credit">— Margrave of the Unread Hand</p>
+            <p class="panel-eyebrow" data-i18n="lobby.tonight">Tonight's game</p>
+            <p class="lore-quote" data-i18n="lobby.quote">“The cards do not care who wins. They are only curious what you will risk.”</p>
+            <p class="lore-credit" data-i18n="lobby.credit">— Margrave of the Unread Hand</p>
           </div>
         </aside>
       </section>
 
-      <section id="gameUi" class="game-ui" aria-label="The Dungeon Table" hidden>
+      <section id="gameUi" class="game-ui" aria-label="The Dungeon Table" data-i18n-aria-label="a11y.dungeonTable" hidden>
         <div id="turnBanner" class="turn-banner" role="status" aria-live="polite"></div>
-        <div id="enemyTags" class="enemy-tags" aria-label="Opponents"></div>
-        <aside id="chronicle" class="chronicle" aria-label="Chronicle">
+        <div id="enemyTags" class="enemy-tags" aria-label="Opponents" data-i18n-aria-label="a11y.opponents"></div>
+        <aside id="chronicle" class="chronicle" aria-label="Chronicle" data-i18n-aria-label="a11y.chronicle">
           <div class="chronicle-head">
-            <span class="panel-eyebrow">CHRONICLE</span>
+            <span class="panel-eyebrow" data-i18n="hud.chronicle">CHRONICLE</span>
             <span class="chronicle-head-tools">
               <span id="turnCounter" class="turn-counter">Turn 1</span>
               <button
@@ -542,21 +550,21 @@
             </span>
           </div>
           <div id="chronicleBody" class="chronicle-body">
-            <div id="chronicleLegend" class="chronicle-legend" aria-label="Players in the chronicle" hidden></div>
+            <div id="chronicleLegend" class="chronicle-legend" aria-label="Players in the chronicle" data-i18n-aria-label="a11y.chroniclePlayers" hidden></div>
             <div id="chronicleEntries" class="chronicle-entries"></div>
           </div>
         </aside>
-        <div id="localObjects" class="local-objects" aria-label="Your active object cards" hidden>
-          <span class="local-objects__eyebrow">ACTIVE OBJECTS</span>
+        <div id="localObjects" class="local-objects" aria-label="Your active object cards" data-i18n-aria-label="a11y.activeObjects" hidden>
+          <span class="local-objects__eyebrow" data-i18n="hud.activeObjects">ACTIVE OBJECTS</span>
           <div id="localObjectsRow" class="local-objects__row"></div>
         </div>
         <div id="localHud" class="local-hud">
           <div class="hud-portrait" id="localPortrait" aria-hidden="true">E</div>
           <div class="hud-copy">
-            <span class="hud-eyebrow">YOUR MAGE</span>
+            <span class="hud-eyebrow" data-i18n="hud.yourMage">YOUR MAGE</span>
             <strong id="localName" class="hud-name">—</strong>
             <div class="hud-meter-row">
-              <span class="hud-stat-label">HP</span>
+              <span class="hud-stat-label" data-i18n="hud.hp">HP</span>
               <div class="hud-meter"><i id="localHpBar"></i></div>
               <strong id="localHp" class="hud-hp">50</strong>
               <span class="hud-divider"></span>
@@ -564,21 +572,21 @@
             </div>
           </div>
         </div>
-        <div id="discardZone" class="discard-zone" aria-label="Discard zone">
+        <div id="discardZone" class="discard-zone" aria-label="Discard zone" data-i18n-aria-label="a11y.discardZone">
           <span class="discard-glyph" aria-hidden="true"><svg viewBox="0 0 32 32"><use href="#emblem-flame" /></svg></span>
-          <span id="discardLabel">Discard</span>
+          <span id="discardLabel" data-i18n="hud.discard">Discard</span>
         </div>
         <div id="responseActions" class="response-actions" hidden>
-          <button id="passBtn" class="btn-response-pass" type="button">Pass</button>
+          <button id="passBtn" class="btn-response-pass" type="button" data-i18n="hud.pass">Pass</button>
         </div>
         <div id="floatLayer" class="float-layer" aria-hidden="true"></div>
-        <div id="handNav" class="hand-nav" aria-label="Browse hand" hidden>
-          <button id="handPrevBtn" class="hand-nav__button hand-nav__button--prev" type="button" aria-label="Show previous cards" title="Show previous cards">
+        <div id="handNav" class="hand-nav" aria-label="Browse hand" data-i18n-aria-label="a11y.browseHand" hidden>
+          <button id="handPrevBtn" class="hand-nav__button hand-nav__button--prev" type="button" aria-label="Show previous cards" title="Show previous cards" data-i18n-aria-label="hud.prev" data-i18n-title="hud.prev">
             <svg viewBox="0 0 12 20" aria-hidden="true">
               <path d="M9.5 2 3 10l6.5 8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
           </button>
-          <button id="handNextBtn" class="hand-nav__button hand-nav__button--next" type="button" aria-label="Show next cards" title="Show next cards">
+          <button id="handNextBtn" class="hand-nav__button hand-nav__button--next" type="button" aria-label="Show next cards" title="Show next cards" data-i18n-aria-label="hud.next" data-i18n-title="hud.next">
             <svg viewBox="0 0 12 20" aria-hidden="true">
               <path d="M2.5 2 9 10l-6.5 8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
@@ -593,24 +601,24 @@
         <svg class="loading-corner loading-corner--tr" viewBox="0 0 96 96" aria-hidden="true"><use href="#emblem-corner" /></svg>
         <svg class="loading-corner loading-corner--bl" viewBox="0 0 96 96" aria-hidden="true"><use href="#emblem-corner" /></svg>
         <svg class="loading-corner loading-corner--br" viewBox="0 0 96 96" aria-hidden="true"><use href="#emblem-corner" /></svg>
-        <p class="loading-kicker">A MTLSPLAT TABLE</p>
+        <p class="loading-kicker" data-i18n="loading.kicker">A MTLSPLAT TABLE</p>
         <svg class="loading-crest" viewBox="0 0 120 136" aria-hidden="true"><use href="#emblem-crest" /></svg>
         <p class="loading-title">EMMERLAÜS</p>
         <div class="rule-ornament loading-rule" aria-hidden="true">
           <span></span><svg viewBox="0 0 48 48"><use href="#emblem-fleuron" /></svg><span></span>
         </div>
-        <p class="loading-sub">Lighting the dungeon candles…</p>
+        <p class="loading-sub" data-i18n="loading.sub">Lighting the dungeon candles…</p>
       </div>
 
-      <section id="inspectModal" class="modal inspect-modal" hidden role="dialog" aria-modal="true" aria-label="Card inspection">
+      <section id="inspectModal" class="modal inspect-modal" hidden role="dialog" aria-modal="true" aria-label="Card inspection" data-i18n-aria-label="a11y.cardInspection">
         <div class="modal-backdrop" data-close-modal="inspect"></div>
-        <canvas id="inspectCanvas" class="inspect-canvas" aria-label="3D card viewer. Drag to rotate, click the card to flip it, click outside the card or press Escape to close."></canvas>
+        <canvas id="inspectCanvas" class="inspect-canvas" aria-label="3D card viewer. Drag to rotate, click the card to flip it, click outside the card or press Escape to close." data-i18n-aria-label="a11y.inspectCanvas"></canvas>
       </section>
 
       <section id="specialModal" class="modal special-modal" hidden role="dialog" aria-modal="true" aria-labelledby="specialTitle">
         <div class="modal-backdrop"></div>
         <div class="modal-card">
-          <p class="panel-eyebrow">THE TABLE REQUIRES AN ANSWER</p>
+          <p class="panel-eyebrow" data-i18n="special.eyebrow">THE TABLE REQUIRES AN ANSWER</p>
           <h2 id="specialTitle"></h2>
           <p id="specialBody"></p>
           <div id="specialOptions" class="special-options"></div>
@@ -626,13 +634,13 @@
             <svg class="victory-crest__fall" viewBox="0 0 140 112"><use href="#emblem-broken-blade" /></svg>
             <svg class="victory-crest__neutral" viewBox="0 0 120 136"><use href="#emblem-crest" /></svg>
           </div>
-          <p class="panel-eyebrow">THE DUNGEON FALLS SILENT</p>
+          <p class="panel-eyebrow" data-i18n="victory.eyebrow">THE DUNGEON FALLS SILENT</p>
           <h2 id="victoryTitle"></h2>
           <div class="rule-ornament victory-rule" aria-hidden="true">
             <span></span><svg viewBox="0 0 48 48"><use href="#emblem-fleuron" /></svg><span></span>
           </div>
           <p id="victoryBody"></p>
-          <button id="victoryAgainBtn" class="btn-primary" type="button">Return to the Antechamber</button>
+          <button id="victoryAgainBtn" class="btn-primary" type="button" data-i18n="victory.again">Return to the Antechamber</button>
         </div>
       </section>
     </div>
